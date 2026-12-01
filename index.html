@@ -14,6 +14,8 @@
    1.12. später: Home-Kopf neu. Vor dem Malen nur «Überspringen» → Klick zeigt Räume · Programm · Über den Kongress.
    Beim Malen nur «Menü» (öffnet dieselben Punkte, rechtsbündig); «Hier verweilen →» erscheint links neben dem Menü statt unten,
    in der Grösse des Menüs und ohne Drehung. Desktop: «Überspringen» blendet «Dein Blick malt …» aus.
+   1.12. später: Der Satz bleibt stehen, bis man klickt/tippt (erst dann wird gemalt); «Fahr langsam …» entfällt;
+   «Hier verweilen →» sitzt oben links in der Ecke.
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
    26.11. Abend: Raumseiten 1100 Schauraum · 1200 Denkraum · 1300 Werkraum (Figma «05 Gestaltung», Desktop 758:661 / 768:528 / 768:689,
    Mobile 780:593 / 781:625 / 781:843). Wege: Raum-Felder, Menü «Räume», Raumkarten der Ankunft, Raumname im Programm.
@@ -58,7 +60,6 @@ html.lock,html.lock body{overflow:hidden}
 #leadSatz{margin:0;font-family:"bree",var(--text);font-weight:300;font-size:clamp(30px,4.86vw,70px);line-height:1.286;color:var(--ink);text-align:center}
 #leadSatz br.lm{display:none}
 @media (max-width:767px){#leadSatz br.lm{display:inline}}   /* 1.12.: Mobile drei Zeilen */
-#leadAct{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.4;color:var(--muted)}
 @keyframes introIn{to{opacity:1}}
 /* Wortmarke beim Festhalten: erscheint über dem Bild, gleitet dann an ihren Platz in der Ankunft */
 /* Festhalten: Weiss um die Wortmarke (#veil), in den Buchstaben das scharfe Bild (#wordCv),
@@ -146,19 +147,20 @@ html.lock,html.lock body{overflow:hidden}
 .h-nav.malen .h-unter{padding:8px 0 0;align-items:flex-end}   /* rechtsbündig wie das Menü der übrigen Seiten */
 /* «Hier verweilen →» sitzt in der Leiste (1.12., Nicolas): Schrift wie das Menü (Light, Desktop 14/20, Mobile 16/24),
    schmale Pille mit der Farblinie, ohne Drehung. Pfeil bleibt: er zeigt, dass es weitergeht (wie alle Pfeil-Links). */
-#homeChrome .h-oben .weiter{position:relative;left:auto;bottom:auto;margin:0;width:auto;height:auto;perspective:none}
-#homeChrome .h-oben .weiter .rf-dreh{position:static;transform:none!important;transition:none}
-#homeChrome .h-oben .weiter .rf-vorn{position:relative;inset:auto;padding:6px 16px;border-width:1.5px;border-radius:999px;
+#homeChrome .weiter{position:absolute;top:18px;left:max(32px,calc((100% - 1248px)/2));bottom:auto;margin:0;width:auto;height:auto;perspective:none}   /* oben links in der Ecke, mittig zur Menüzeile */
+#homeChrome .weiter .rf-dreh{position:static;transform:none!important;transition:none}
+#homeChrome .weiter .rf-vorn{position:relative;inset:auto;padding:6px 16px;border-width:1.5px;border-radius:999px;
   font-size:14px;line-height:20px;font-weight:300;backface-visibility:visible;-webkit-backface-visibility:visible}
-#homeChrome .h-oben .weiter .rf-rueck{display:none}
-#homeChrome .h-oben .weiter:hover .rf-vorn>span:not(.pfeil),#homeChrome .h-oben .weiter:focus-visible .rf-vorn{text-decoration:underline;text-underline-offset:5px}
-#homeChrome .h-oben .weiter:focus-visible{outline:none}
+#homeChrome .weiter .rf-rueck{display:none}
+#homeChrome .weiter:hover .rf-vorn>span:not(.pfeil),#homeChrome .weiter:focus-visible .rf-vorn{text-decoration:underline;text-underline-offset:5px}
+#homeChrome .weiter:focus-visible{outline:none}
 @media (max-width:767px){
   .h-oben{top:max(20px,env(safe-area-inset-top,0px));right:32px;gap:16px}
   .h-oben .h-nav{font-size:16px;line-height:24px}
   .h-nav.offen .h-liste{gap:20px}
   .h-nav.malen .h-liste{top:calc(100% + 24px)}
-  #homeChrome .h-oben .weiter .rf-vorn{padding:6px 14px;font-size:16px;line-height:24px}
+  #homeChrome .weiter{top:max(13px,env(safe-area-inset-top,0px));left:32px}
+  #homeChrome .weiter .rf-vorn{padding:6px 14px;font-size:16px;line-height:24px}
 }
 /* Fenster mit dem ganzen Bild */
 /* Fenster = Karte (25.11.): das ganze Bild mit runden Ecken und Linie wie die Raumkarten, quer auf Desktop, hoch auf dem Handy.
@@ -653,17 +655,16 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
 </style>
 </head>
 <body>
-<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Dein Blick malt. Dein Kongress beginnt, wie du schaust. Bewege die Maus oder den Finger über die Fläche, und Farbformen erscheinen. Klicken oder Eingabe hält das Bild fest.">
+<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Dein Blick malt. Dein Kongress beginnt, wie du schaust. Klicke oder tippe, um zu beginnen. Danach erscheinen Farbformen, wo du die Maus oder den Finger bewegst. Ein ruhiger Klick oder Eingabe hält das Bild fest.">
   <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="frame" aria-hidden="true" hidden></canvas></div>
   <p id="rest" aria-live="polite"></p>
   <div id="leadTop" aria-hidden="true">
     <p id="leadSatz">Dein Blick malt.<br>Dein Kongress beginnt,<br class="lm"> wie du schaust.</p>
-    <p id="leadAct">Fahr langsam mit der Maus über die Fläche.</p>
   </div>
 </main>
 <div id="homeChrome">
+  <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Hier verweilen</span><span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
   <div class="h-oben">
-    <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Hier verweilen</span><span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
     <nav class="h-nav" id="hNav" aria-label="Schnellzugang">
       <button class="h-knopf" id="hKnopf" type="button" aria-expanded="false" aria-controls="hListe">Überspringen</button>
       <ul class="h-liste" id="hListe">
@@ -2084,10 +2085,9 @@ document.querySelectorAll('.karte').forEach(k => {
 });
 
 /* ---------- Einstieg: Leitsatz + Handlungszeile gehen mit der ersten Bewegung ---------- */
-const leadTop = $('leadTop'), leadAct = $('leadAct');
+const leadTop = $('leadTop');
 const hNav = $('hNav'), hKnopf = $('hKnopf');
 let topGone = false, topStart = null;
-leadAct.textContent = matchMedia('(pointer:coarse)').matches ? 'Streich mit dem Finger über die Fläche.' : 'Fahr langsam mit der Maus über die Fläche.';
 function dismissTop(){ if (topGone) return; topGone = true; leadTop.classList.add('out'); hModus(true); }
 function updateLead(){ if (userForms > 0) dismissTop(); }
 function resetLead(){ topGone = false; topStart = null; leadTop.classList.remove('out'); hModus(false); }
@@ -2110,34 +2110,33 @@ hNav.querySelectorAll('.h-sub-knopf').forEach(b => b.addEventListener('click', (
 ['pointerdown','pointerup','pointermove'].forEach(t => hNav.addEventListener(t, e => e.stopPropagation()));   // Navigation malt nicht
 document.addEventListener('click', e => { if (hNav.contains(e.target)) return; if (hNav.classList.contains('malen')) hZu(); else hUnterZu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !homeChrome.classList.contains('aus')){ if (hNav.classList.contains('malen')) hZu(); else hUnterZu(); } });
-home.addEventListener('pointerdown', dismissTop);
-home.addEventListener('pointermove', e => {
-  if (topGone) return;
-  if (!topStart){ topStart = { x:e.clientX, y:e.clientY }; return; }
-  if (Math.hypot(e.clientX-topStart.x, e.clientY-topStart.y) > 12) dismissTop();
-});
+/* 1.12.: Der Satz bleibt, bis man klickt oder tippt. Dieser erste Klick öffnet nur die Fläche – er malt nicht und hält nichts fest. */
+let gateKlick = false;
+home.addEventListener('pointerdown', () => { if (!topGone){ gateKlick = true; dismissTop(); } });
 
 /* ---------- Ereignisse (unverändert: Malen = jede Bewegung, Festhalten = ruhiger Klick / Tippen) ---------- */
 home.addEventListener('pointermove', e => {
   lastKind = e.pointerType === 'touch' ? 'touch' : 'mouse';
-  if (frozen || (e.pointerType === 'touch' && !touchStart)) return;
+  if (frozen || !topGone || gateKlick || (e.pointerType === 'touch' && !touchStart)) return;   // vor dem ersten Klick wird nicht gemalt
   const r = home.getBoundingClientRect(), samples = e.getCoalescedEvents?.();
   for (const p of (samples?.length ? samples : [e])) moveThrough(p.clientX-r.left, p.clientY-r.top, p.timeStamp);
   if (touchStart){ pointerTravel += Math.hypot(e.clientX-touchStart.x, e.clientY-touchStart.y); touchStart = {x:e.clientX, y:e.clientY}; }
 });
 home.addEventListener('pointerleave', e => { lift(); if (e.pointerType !== 'touch') lastPos = null; });
 home.addEventListener('pointerdown', e => {
+  if (gateKlick) return;
   clickStart = {x:e.clientX, y:e.clientY};
   if (e.pointerType === 'touch'){ lift(); pointerTravel = 0; touchStart = {x:e.clientX, y:e.clientY}; home.setPointerCapture(e.pointerId);
     const r = home.getBoundingClientRect(); moveThrough(e.clientX-r.left, e.clientY-r.top, e.timeStamp); }
 });
 home.addEventListener('pointerup', e => {
+  if (gateKlick){ gateKlick = false; clickStart = null; touchStart = null; return; }
   if (e.pointerType === 'touch'){ const tapped = pointerTravel < 12; touchStart = null; lift(); if (tapped) commit('touch'); }
   else if (e.button === 0 && clickStart && Math.hypot(e.clientX-clickStart.x, e.clientY-clickStart.y) < 8) commit('mouse');
   clickStart = null;
 });
-home.addEventListener('pointercancel', () => { touchStart = null; clickStart = null; lift(); });
-home.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); commit('mouse'); } });
+home.addEventListener('pointercancel', () => { gateKlick = false; touchStart = null; clickStart = null; lift(); });
+home.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (!topGone) dismissTop(); else commit('mouse'); } });
 document.addEventListener('keydown', e => {
   if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) toggleDebug();
 });
