@@ -11,6 +11,8 @@
    1.12.: Seite 5000 «Über den Kongress» (Figma «05 Gestaltung», Desktop 945:697 / Mobile 950:701), Adresse #ueber;
    alle Links «Über den Kongress» führen dorthin. Home-Leitsatz neu: «Dein Blick malt. Dein Kongress beginnt, wie du schaust.»
    (Desktop zwei Zeilen, Mobile drei Zeilen).
+   1.12. später: Home-Kopf neu. Vor dem Malen nur «Überspringen» → Klick zeigt Räume · Programm · Über den Kongress.
+   Beim Malen nur «Menü» (öffnet dieselben Punkte); «Hier verweilen →» erscheint oben links neben dem Menü statt unten.
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
    26.11. Abend: Raumseiten 1100 Schauraum · 1200 Denkraum · 1300 Werkraum (Figma «05 Gestaltung», Desktop 758:661 / 768:528 / 768:689,
    Mobile 780:593 / 781:625 / 781:843). Wege: Raum-Felder, Menü «Räume», Raumkarten der Ankunft, Raumname im Programm.
@@ -121,6 +123,35 @@ html.lock,html.lock body{overflow:hidden}
 #homeChrome .weiter .rf-rueck{background:var(--fc,#F6CD51)}
 #homeChrome .weiter .rf-vorn{border:2px solid var(--lc,var(--linie));transition:border-color .8s ease}   /* 27.11.: Linie zeigt live die Farbe, die im Bild vorherrscht */   /* 27.11.: Rückseite in voller Farbe 70 % statt Textur */
 @media (max-width:767px){#homeChrome .weiter{flex:none;width:220px;margin-left:-110px;bottom:calc(max(24px,env(safe-area-inset-bottom,0px)) + 52px)}}
+/* 1.12.: Home-Kopf. Eine Leiste oben rechts: [Hier verweilen →] [Navigation].
+   Vor dem Malen: nur «Überspringen»; Klick ersetzt es durch Räume · Programm · Über den Kongress (in der Zeile, Räume mit Untermenü).
+   Beim Malen (.malen): nur «Menü»; Klick öffnet dieselben Punkte als Kästchen darunter (wie das Menü der übrigen Seiten). */
+.h-oben{position:absolute;z-index:3;top:24px;right:max(32px,calc((100% - 1248px)/2));display:flex;align-items:center;gap:32px}
+.h-oben .h-nav{position:relative;top:auto;right:auto;display:block;font-size:14px;line-height:20px}
+.h-knopf,.h-sub-knopf{padding:0;border:0;background:none;font:inherit;font-weight:300;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.h-knopf:hover,.h-knopf:focus-visible,.h-sub-knopf:hover,.h-sub-knopf:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.h-liste,.h-unter{list-style:none;margin:0;padding:0;pointer-events:auto}
+.h-liste,.h-unter{display:none}
+.h-nav.offen .h-liste{display:flex;gap:32px;white-space:nowrap}
+.h-nav.offen:not(.malen) .h-knopf{display:none}
+.h-sub{position:relative}
+.h-sub.offen>.h-sub-knopf{text-decoration:underline;text-underline-offset:5px}
+.h-sub.offen .h-unter{display:flex;flex-direction:column;gap:8px}
+.h-nav:not(.malen) .h-unter{position:absolute;top:calc(100% + 12px);left:-24px;padding:16px 24px;background:#fff;border:1px solid var(--linie);border-radius:8px}
+.h-nav.malen .h-liste{position:absolute;top:calc(100% + 28px);right:-24px;flex-direction:column;gap:12px;padding:20px 24px;
+  background:#fff;border:1px solid var(--linie);border-radius:8px;min-width:200px}
+.h-nav.malen .h-unter{padding:8px 0 0 16px}
+/* «Hier verweilen →» sitzt in der Leiste: gleiches Feld, kleiner */
+#homeChrome .h-oben .weiter{position:relative;left:auto;bottom:auto;margin:0;width:208px;height:48px}
+#homeChrome .h-oben .weiter .rf-vorn{font-size:16px;line-height:24px}
+@media (max-width:767px){
+  .h-oben{top:max(20px,env(safe-area-inset-top,0px));right:32px;gap:16px}
+  .h-oben .h-nav{font-size:16px;line-height:24px}
+  .h-nav.offen .h-liste{gap:20px}
+  .h-nav.malen .h-liste{top:calc(100% + 24px)}
+  .h-nav:not(.malen) .h-sub:first-child .h-unter{left:-16px}
+  #homeChrome .h-oben .weiter{width:176px;height:44px;margin:0}
+}
 /* Fenster mit dem ganzen Bild */
 /* Fenster = Karte (25.11.): das ganze Bild mit runden Ecken und Linie wie die Raumkarten, quer auf Desktop, hoch auf dem Handy.
    Öffnen: der Kreis dreht sich (immer weiter in dieselbe Richtung) und wächst zur Bildkarte; Schliessen: zurück in den Kreis.
@@ -623,8 +654,18 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
   </div>
 </main>
 <div id="homeChrome">
-  <nav class="h-nav" aria-label="Schnellzugang"><a href="#programm" data-ziel="programm">Programm</a><a href="#ueber" data-ziel="ueber">Über den Kongress</a></nav>
-  <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn">Hier verweilen<span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
+  <div class="h-oben">
+    <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn">Hier verweilen<span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
+    <nav class="h-nav" id="hNav" aria-label="Schnellzugang">
+      <button class="h-knopf" id="hKnopf" type="button" aria-expanded="false" aria-controls="hListe">Überspringen</button>
+      <ul class="h-liste" id="hListe">
+        <li class="h-sub"><button class="h-sub-knopf" type="button" aria-expanded="false" aria-controls="hRaeume">Räume</button>
+          <ul class="h-unter" id="hRaeume"><li><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum</a></li><li><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum</a></li><li><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum</a></li></ul></li>
+        <li><a href="#programm" data-ziel="programm">Programm</a></li>
+        <li><a href="#ueber" data-ziel="ueber">Über den Kongress</a></li>
+      </ul>
+    </nav>
+  </div>
   <footer class="h-fuss"><nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav><p>5.–7. März 2027 · Basel</p></footer>
 </div>
 <div id="veil" aria-hidden="true"></div>
@@ -2036,11 +2077,28 @@ document.querySelectorAll('.karte').forEach(k => {
 
 /* ---------- Einstieg: Leitsatz + Handlungszeile gehen mit der ersten Bewegung ---------- */
 const leadTop = $('leadTop'), leadAct = $('leadAct');
+const hNav = $('hNav'), hKnopf = $('hKnopf');
 let topGone = false, topStart = null;
 leadAct.textContent = matchMedia('(pointer:coarse)').matches ? 'Streich mit dem Finger über die Fläche.' : 'Fahr langsam mit der Maus über die Fläche.';
-function dismissTop(){ if (topGone) return; topGone = true; leadTop.classList.add('out'); }
+function dismissTop(){ if (topGone) return; topGone = true; leadTop.classList.add('out'); hModus(true); }
 function updateLead(){ if (userForms > 0) dismissTop(); }
-function resetLead(){ topGone = false; topStart = null; leadTop.classList.remove('out'); }
+function resetLead(){ topGone = false; topStart = null; leadTop.classList.remove('out'); hModus(false); }
+/* 1.12.: Home-Navigation – vor dem Malen «Überspringen», beim Malen «Menü» */
+function hUnterZu(){ hNav.querySelectorAll('.h-sub.offen').forEach(x => { x.classList.remove('offen'); x.querySelector('.h-sub-knopf').setAttribute('aria-expanded','false'); }); }
+function hZu(){ hNav.classList.remove('offen'); hKnopf.setAttribute('aria-expanded','false'); if (hNav.classList.contains('malen')) hKnopf.textContent = 'Menü'; hUnterZu(); }
+function hModus(malen){ hZu(); hNav.classList.toggle('malen', malen); hKnopf.textContent = malen ? 'Menü' : 'Überspringen'; }
+hKnopf.addEventListener('click', () => {
+  const auf = !hNav.classList.contains('offen');
+  if (!auf){ hZu(); return; }
+  hNav.classList.add('offen'); hKnopf.setAttribute('aria-expanded','true');
+  if (hNav.classList.contains('malen')) hKnopf.textContent = 'Schliessen';   // wie das Menü der übrigen Seiten
+  if (!hNav.classList.contains('malen')) hNav.querySelector('.h-liste a, .h-liste button').focus({ preventScroll:true });   // «Überspringen» verschwindet → Fokus auf den ersten Punkt
+});
+hNav.querySelectorAll('.h-sub-knopf').forEach(b => b.addEventListener('click', () => {
+  const li = b.parentElement, o = !li.classList.contains('offen'); hUnterZu(); li.classList.toggle('offen', o); b.setAttribute('aria-expanded', String(o)); }));
+['pointerdown','pointerup','pointermove'].forEach(t => hNav.addEventListener(t, e => e.stopPropagation()));   // Navigation malt nicht
+document.addEventListener('click', e => { if (hNav.contains(e.target)) return; if (hNav.classList.contains('malen')) hZu(); else hUnterZu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !homeChrome.classList.contains('aus')){ if (hNav.classList.contains('malen')) hZu(); else hUnterZu(); } });
 home.addEventListener('pointerdown', dismissTop);
 home.addEventListener('pointermove', e => {
   if (topGone) return;
