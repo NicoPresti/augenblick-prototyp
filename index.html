@@ -7,7 +7,10 @@
 <!-- Adobe-Fonts-Web-Projekt «Augenblick – GitHub Pages» (Domains: nicopresti.github.io, localhost, 127.0.0.1) -->
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
-/* Augenblick · Home → Zoom → Ankunft → Raum → Programm · Stand 27.11.2026
+/* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 1.12.2026
+   1.12.: Seite 5000 «Über den Kongress» (Figma «05 Gestaltung», Desktop 945:697 / Mobile 950:701), Adresse #ueber;
+   alle Links «Über den Kongress» führen dorthin. Home-Leitsatz neu: «Dein Blick malt. Dein Kongress beginnt, wie du schaust.»
+   (Desktop zwei Zeilen, Mobile drei Zeilen).
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
    26.11. Abend: Raumseiten 1100 Schauraum · 1200 Denkraum · 1300 Werkraum (Figma «05 Gestaltung», Desktop 758:661 / 768:528 / 768:689,
    Mobile 780:593 / 781:625 / 781:843). Wege: Raum-Felder, Menü «Räume», Raumkarten der Ankunft, Raumname im Programm.
@@ -50,6 +53,8 @@ html.lock,html.lock body{overflow:hidden}
 #leadTop.out{opacity:0!important;filter:blur(10px)}
 /* 27.11.: Leitsatz als Text statt SVG (Figma 797:2550, «Farbsatz · D3 Subtle», Bree Light 70/90 bei 1440 px) */
 #leadSatz{margin:0;font-family:"bree",var(--text);font-weight:300;font-size:clamp(30px,4.86vw,70px);line-height:1.286;color:var(--ink);text-align:center}
+#leadSatz br.lm{display:none}
+@media (max-width:767px){#leadSatz br.lm{display:inline}}   /* 1.12.: Mobile drei Zeilen */
 #leadAct{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.4;color:var(--muted)}
 @keyframes introIn{to{opacity:1}}
 /* Wortmarke beim Festhalten: erscheint über dem Bild, gleitet dann an ihren Platz in der Ankunft */
@@ -395,6 +400,66 @@ br.bm{display:none}
   .rf.dreht .rf-rueck{opacity:1}
 }
 
+/* ---------- Über den Kongress 5000 (Figma «05 Gestaltung» 1.12.: Desktop 945:697 / Mobile 950:701) ----------
+   Für Skeptische: löst den Titel «Kongress zur kulturellen Relevanz ungegenständlicher Kunst» ein.
+   Aufbau: Kopf · Seitentitel + Einleitung · Ungegenständlich · Kulturell · Relevanz (philosophischer Moment) · Was du mitnimmst ·
+   Fragen (2 × 2) · Anlass · Partner/Trägerschaft + Logos · Zur Anmeldung · Fuss. Hintergrund weiss, Abstände wie Programm. */
+#ueber{position:relative;z-index:20;background:var(--white)}
+#ueber:focus{outline:none}
+.u-inhalt{display:flex;flex-direction:column;gap:120px;padding:120px max(32px,calc((100% - 1248px)/2)) 0}
+.u-hero,.u-ab{display:flex;flex-direction:column;gap:24px}
+.u-hero h1{margin:0;max-width:820px;font-family:"bree",var(--text);font-weight:700;font-size:54px;line-height:60px;hyphens:auto;text-wrap:balance}  /* D2 Display */
+.u-einl{margin:0;max-width:820px;font-weight:300;font-size:26px;line-height:32px;text-wrap:pretty}  /* LT Largetext */
+.u-ab h2{margin:0;max-width:820px;font-weight:700;font-size:31px;line-height:40px;text-wrap:balance}  /* T2 Title */
+.u-text{display:flex;flex-direction:column;gap:16px;max-width:589px}
+.u-text p,.u-frage p,.u-pt p:not(.rubrik){margin:0;font-size:18px;line-height:28px;text-wrap:pretty}  /* BT Bodytext */
+.u-moment{display:flex;flex-direction:column;gap:16px;padding-top:40px}
+.u-moment .d3s{max-width:820px}
+.u-moment .u-einl{margin:0}
+.u-zug{list-style:none;margin:0;padding:8px 0 0;display:flex;flex-direction:column;gap:32px;max-width:589px}
+.u-zug li{display:grid;grid-template-columns:24px 1fr;column-gap:24px}
+.u-zug i{width:24px;height:24px;border-radius:50%;background:var(--rc)}
+.u-zug b{display:block;font-weight:700;font-size:18px;line-height:28px}  /* T5 Title Bodytext */
+.u-zug a{color:var(--ink);text-decoration:none}
+.u-zug a:hover,.u-zug a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.u-zug p{margin:0;font-size:18px;line-height:28px}
+.u-datum{margin:0;font-weight:700;font-size:22px;line-height:28px}  /* T4, Klartext */
+.u-ab .pfeil-link{align-self:flex-start;font-weight:700;font-size:22px;line-height:28px;gap:10px}  /* wie CTA (T4) */
+.u-fragen{display:grid;grid-template-columns:repeat(2,minmax(0,584px));column-gap:80px;row-gap:64px}
+.u-frage,.u-pt>div{display:flex;flex-direction:column;gap:16px}
+.u-frage h3,.u-pt h3{margin:0;font-weight:700;font-size:22px;line-height:28px}  /* T4 Title Largetext */
+.u-partner{display:flex;flex-direction:column;gap:64px}
+.u-pt{display:grid;grid-template-columns:repeat(2,minmax(0,584px));column-gap:80px}
+.u-logos{display:flex;flex-wrap:wrap;gap:24px;list-style:none;margin:0;padding:0}
+.u-logos li{width:180px;height:96px;display:grid;place-items:center;border:1px solid var(--linie);border-radius:8px;font-size:15px;line-height:24px;color:var(--muted)}
+.u-inhalt .cta{padding-top:0}
+.u-inhalt .fuss{padding-top:0}
+@media (max-width:1023px){
+  .u-fragen,.u-pt{grid-template-columns:1fr;row-gap:48px}
+}
+@media (max-width:767px){
+  .u-inhalt{gap:80px;padding:80px 32px 0}
+  .u-hero,.u-ab{gap:16px}
+  .u-hero h1{font-size:40px;line-height:48px}  /* D3 Display (Mobile) */
+  .u-einl{font-size:23px;line-height:32px}  /* LT Mobile */
+  .u-ab h2{font-size:28px;line-height:36px}  /* T2 Mobile */
+  .u-text p,.u-frage p,.u-pt p:not(.rubrik),.u-zug p{font-size:16px;line-height:24px}
+  .u-moment{padding-top:24px}
+  .u-zug{gap:24px}
+  .u-zug li{grid-template-columns:16px 1fr;column-gap:16px}
+  .u-zug i{width:16px;height:16px;margin-top:4px}
+  .u-zug b{font-size:16px;line-height:24px}
+  .u-datum{font-size:19px;line-height:24px}
+  .u-ab .pfeil-link{font-size:19px;line-height:24px;gap:8px}
+  .u-fragen{row-gap:40px}
+  .u-frage,.u-pt>div{gap:8px}
+  .u-frage h3,.u-pt h3{font-size:19px;line-height:24px}
+  .u-partner{gap:40px}
+  .u-pt{row-gap:40px}
+  .u-logos{display:grid;grid-template-columns:1fr 1fr}
+  .u-logos li{width:auto;height:80px;font-size:14px;line-height:20px}
+}
+
 /* Wortmarke klein (26.11., Regel): 100 % nur auf der Ankunft (Desktop 301 / Mobile 200), wo sie aus dem eigenen Bild entsteht.
    Alle anderen Seiten (Räume, Programm, Über den Kongress, Anmeldung): 75 % = Desktop 226 / Mobile 150, in einer Zeile mit der Navigation. */
 .kopf.klein{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:32px}
@@ -549,16 +614,16 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
 </style>
 </head>
 <body>
-<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Dein Blick malt. Halt an, wann du willst. Bewege die Maus oder den Finger über die Fläche, und Farbformen erscheinen. Klicken oder Eingabe hält das Bild fest.">
+<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Dein Blick malt. Dein Kongress beginnt, wie du schaust. Bewege die Maus oder den Finger über die Fläche, und Farbformen erscheinen. Klicken oder Eingabe hält das Bild fest.">
   <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="frame" aria-hidden="true" hidden></canvas></div>
   <p id="rest" aria-live="polite"></p>
   <div id="leadTop" aria-hidden="true">
-    <p id="leadSatz">Dein Blick malt.<br>Halt an, wann du willst.</p>
+    <p id="leadSatz">Dein Blick malt.<br>Dein Kongress beginnt,<br class="lm"> wie du schaust.</p>
     <p id="leadAct">Fahr langsam mit der Maus über die Fläche.</p>
   </div>
 </main>
 <div id="homeChrome">
-  <nav class="h-nav" aria-label="Schnellzugang"><a href="#programm" data-ziel="programm">Programm</a><a href="#" data-soon>Über den Kongress</a></nav>
+  <nav class="h-nav" aria-label="Schnellzugang"><a href="#programm" data-ziel="programm">Programm</a><a href="#ueber" data-ziel="ueber">Über den Kongress</a></nav>
   <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn">Hier verweilen<span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
   <footer class="h-fuss"><nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav><p>5.–7. März 2027 · Basel</p></footer>
 </div>
@@ -575,7 +640,7 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
         <li class="m-sub"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mRaeumeA">Räume</button>
           <ul class="m-unter" id="mRaeumeA"><li><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum</a></li><li><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum</a></li><li><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum</a></li></ul></li>
         <li><a href="#programm" data-ziel="programm">Programm</a></li>
-        <li><a href="#" data-soon>Über den Kongress</a></li>
+        <li><a href="#ueber" data-ziel="ueber">Über den Kongress</a></li>
         <li class="m-sub m-mehr"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mMehrA">Menü</button>
           <ul class="m-unter rechts" id="mMehrA"><li><a href="#" data-ziel="neu">Neu beginnen</a></li><li><a href="#" data-soon>Anmeldung</a></li>
             <li class="m-service"><a href="#" data-soon>Impressum</a><span aria-hidden="true"> · </span><a href="#" data-soon>Datenschutz</a></li></ul></li>
@@ -663,7 +728,7 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
         <li class="m-sub"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mRaeumeP">Räume</button>
           <ul class="m-unter" id="mRaeumeP"><li><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum</a></li><li><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum</a></li><li><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum</a></li></ul></li>
         <li><a href="#programm" data-ziel="programm" aria-current="page">Programm</a></li>
-        <li><a href="#" data-soon>Über den Kongress</a></li>
+        <li><a href="#ueber" data-ziel="ueber">Über den Kongress</a></li>
         <li class="m-sub m-mehr"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mMehrP">Menü</button>
           <ul class="m-unter rechts" id="mMehrP"><li><a href="#" data-ziel="neu">Neu beginnen</a></li><li><a href="#" data-soon>Anmeldung</a></li>
             <li class="m-service"><a href="#" data-soon>Impressum</a><span aria-hidden="true"> · </span><a href="#" data-soon>Datenschutz</a></li></ul></li>
@@ -696,6 +761,104 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
   </div>
 </div>
 
+<div id="ueber" hidden tabindex="-1">
+  <header class="kopf klein">
+    <nav class="menue" aria-label="Hauptnavigation">
+      <button class="m-knopf" type="button" aria-expanded="false" aria-controls="mListeU">Menü</button>
+      <ul class="m-liste" id="mListeU">
+        <li class="m-sub"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mRaeumeU">Räume</button>
+          <ul class="m-unter" id="mRaeumeU"><li><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum</a></li><li><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum</a></li><li><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum</a></li></ul></li>
+        <li><a href="#programm" data-ziel="programm">Programm</a></li>
+        <li><a href="#ueber" data-ziel="ueber" aria-current="page">Über den Kongress</a></li>
+        <li class="m-sub m-mehr"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mMehrU">Menü</button>
+          <ul class="m-unter rechts" id="mMehrU"><li><a href="#" data-ziel="neu">Neu beginnen</a></li><li><a href="#" data-soon>Anmeldung</a></li>
+            <li class="m-service"><a href="#" data-soon>Impressum</a><span aria-hidden="true"> · </span><a href="#" data-soon>Datenschutz</a></li></ul></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <a class="wm" href="#" id="wmU" aria-label="Augenblick – im Sehen verweilen. Neu beginnen"><img src="svg/wortmarke.svg" alt="" width="301" height="96"></a>
+    </div>
+  </header>
+  <div class="u-inhalt">
+    <section class="u-hero" aria-labelledby="uTitel">
+      <p class="rubrik">Über den Kongress</p>
+      <h1 id="uTitel">Ein Kongress über das Sehen.</h1>
+      <p class="u-einl">«Augenblick» ist ein Kongress zur kulturellen Relevanz ungegenständlicher Kunst. Das klingt nach Fachwelt. Gemeint ist etwas, das dich jeden Tag betrifft: wie du schaust.</p>
+    </section>
+    <section class="u-ab" aria-labelledby="uT1">
+      <p class="rubrik">Ungegenständlich</p>
+      <h2 id="uT1">Bilder, auf denen es nichts zu erkennen gibt.</h2>
+      <div class="u-text">
+        <p>Was bleibt, wenn es nichts zu benennen gibt? Eine Farbe, die sich ausbreitet. Eine Linie, die eine Richtung nimmt. Licht, das auf einer Fläche liegt. Ungegenständliche Kunst zeigt, was in jedem Bild schon da ist, bevor wir es benennen, und was wir darum meist übersehen.</p>
+        <p>Man hat ihr viele Namen gegeben: abstrakt, konkret, gegenstandslos. Keiner sagt, was man vor ihr sieht.</p>
+      </div>
+    </section>
+    <section class="u-ab" aria-labelledby="uT2">
+      <p class="rubrik">Kulturell</p>
+      <h2 id="uT2">Wie du schaust, ist eine Gewohnheit.</h2>
+      <div class="u-text">
+        <p>Du siehst heute mehr Bilder als jede Generation vor dir. Die meisten erkennst du in einem Bruchteil einer Sekunde: ein Gesicht, ein Teller, eine Nachricht. Du benennst und gehst weiter.</p>
+        <p>Der Kunsthistoriker Max Imdahl nannte das wiedererkennendes Sehen. Es ist nützlich, aber es kürzt ab. Wie eine Farbe leuchtet, wohin eine Linie zieht, wie Flächen zueinander stehen: Das bleibt dabei ungesehen.</p>
+        <p>Diese Gewohnheit teilen wir alle. Darum ist sie eine Frage der Kultur, nicht nur der Kunst.</p>
+      </div>
+    </section>
+    <section class="u-ab" aria-labelledby="uT3">
+      <p class="rubrik">Relevanz</p>
+      <h2 id="uT3">Wo es nichts zu benennen gibt, beginnt das Sehen.</h2>
+      <div class="u-text">
+        <p>Vor einem ungegenständlichen Bild greift die Gewohnheit ins Leere. Es steht kein Urteil bereit. Gerade darum bleibt der Blick: Er sucht, findet Spannung, Tiefe, Ruhe. Kandinsky beschrieb, dass sich dabei die Zeit dehnt.</p>
+        <p>Fremd ist dir das nicht. Das Auge abstrahiert von selbst, lange bevor es etwas benennt. Ungegenständliche Kunst zeigt diese erste Schicht deines eigenen Sehens.</p>
+      </div>
+      <div class="u-moment">
+        <p class="d3s">Haben wir dieses Sehen verloren, oder nur verlernt, ihm Zeit zu geben?</p>
+        <p class="u-einl">Der Kongress geht von Zweitem aus. Was verlernt ist, lässt sich üben.</p>
+      </div>
+    </section>
+    <section class="u-ab" aria-labelledby="uT4">
+      <p class="rubrik">Was du mitnimmst</p>
+      <h2 id="uT4">Drei Tage, um das Sehen zu üben.</h2>
+      <div class="u-text"><p>Du lernst, dein Urteil zu verlangsamen, und erlebst, wie sich dein Sehen dabei verändert. Dafür gibt es drei Zugänge, die du frei verbinden kannst:</p></div>
+      <ul class="u-zug">
+        <li><i style="--rc:#F6CD51" aria-hidden="true"></i><div><b><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum · verweilen</a></b><p>Bleib bei einem Werk, bis es sich verändert. Ausstellung und künstlerische Arbeiten.</p></div></li>
+        <li><i style="--rc:#5191E4" aria-hidden="true"></i><div><b><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum · ergründen</a></b><p>Lerne die Elemente kennen, die ein Bild tragen: Punkt, Linie, Fläche, Farbe. Vorträge und Gespräche.</p></div></li>
+        <li><i style="--rc:#7FC150" aria-hidden="true"></i><div><b><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum · gestalten</a></b><p>Trag selbst Farbe auf und schau, was entsteht. Workshops, ohne Vorkenntnisse.</p></div></li>
+      </ul>
+      <p class="u-datum">5.–7. März 2027 · Basel</p>
+      <a class="pfeil-link" href="#programm" data-ziel="programm"><span>Programm ansehen</span><span class="pfeil" aria-hidden="true">→</span></a>
+    </section>
+    <section class="u-ab" aria-labelledby="uT5">
+      <p class="rubrik">Fragen</p>
+      <h2 id="uT5">Und wenn ich nichts von Kunst verstehe?</h2>
+      <div class="u-fragen">
+        <div class="u-frage"><h3>«Ich verstehe nichts von Kunst.»</h3><p>Du brauchst kein Vorwissen. Schon Kleinkinder erkennen ein Gesicht aus wenigen Strichen, beschreibt der Wahrnehmungspsychologe Rudolf Arnheim. Und 1979/80 sprach Max Imdahl mit Mitarbeitenden des Bayer-Werks in Leverkusen über ungegenständliche Kunst. Vorausgesetzt hat er nichts.</p></div>
+        <div class="u-frage"><h3>«Abstrakte Kunst wirkt auf mich kalt.»</h3><p>Ihre Ruhe ist nicht leer. Piet Mondrian suchte das Gleichgewicht von Gegensätzen, von waagrecht und senkrecht. Die Ruhe, die daraus entsteht, ist gespannt und lebendig. Sie ist es, die den Blick halten kann.</p></div>
+        <div class="u-frage"><h3>«Ist das nicht etwas für Fachleute?»</h3><p>Kandinsky war überzeugt: Wer die Elemente eines Bildes kennt, findet leichter hinein. Genau das bietet der Denkraum, ohne Fachsprache.</p></div>
+        <div class="u-frage"><h3>«Warum nicht einfach ins Museum?»</h3><p>Im Museum stehst du allein vor einem Bild, meist nur kurz. Am Kongress hast du Zeit, Anleitung und Menschen, mit denen du über das Gesehene sprichst.</p></div>
+      </div>
+    </section>
+    <section class="u-ab" aria-labelledby="uT6">
+      <p class="rubrik">Anlass</p>
+      <h2 id="uT6">Die Scheibe und die Tür.</h2>
+      <div class="u-text">
+        <p>2026 jährte sich Wassily Kandinskys Geburtstag zum 160. Mal, sein Buch «Punkt und Linie zu Fläche» erschien vor 100 Jahren. Darin beschreibt er zwei Arten, eine Strasse zu sehen: durch die Fensterscheibe, gedämpft und fern, oder durch die offene Tür, mitten im Geschehen. Mit einem Bild, schreibt er, sei es genauso.</p>
+        <p>«Augenblick» nimmt beide Jubiläen zum Anlass, diese Tür wieder zu öffnen.</p>
+      </div>
+    </section>
+    <section class="u-partner" aria-label="Partner und Trägerschaft">
+      <div class="u-pt">
+        <div><p class="rubrik">Partner</p><h3>Museum Haus Konstruktiv, Zürich</h3><p>Fachliche Kooperation mit dem Schweizer Museum für konkrete, konstruktive und konzeptuelle Kunst, also für Kunst, in der Farbe und Form für sich selbst sprechen. [Partnerschaft noch offen]</p></div>
+        <div><p class="rubrik">Trägerschaft</p><h3>Unabhängig</h3><p>Ein eigenständiger Kongress, getragen von Stiftungen, privaten Geldgebern, der Kulturbehörde und Sponsoren. Initiiert von einer kleinen Gruppe aus Kurator:innen und Kunstvermittler:innen.</p></div>
+      </div>
+      <ul class="u-logos" aria-label="Förderer und Partner (Platzhalter)"><li>Logo</li><li>Logo</li><li>Logo</li><li>Logo</li><li>Logo</li></ul>
+    </section>
+    <div class="cta"><a class="pfeil-link" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true">→</span></a></div>
+    <footer class="fuss">
+      <nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav>
+      <div class="f-rechts"><a href="#" data-soon>Instagram</a></div>
+    </footer>
+  </div>
+</div>
+
 <div id="raum" hidden tabindex="-1">
   <div class="r-bild" aria-hidden="true"><span class="r-tex"></span><span class="r-schleier"></span></div>
   <header class="kopf klein">
@@ -705,7 +868,7 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
         <li class="m-sub"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mRaeumeR" aria-current="page">Räume</button>
           <ul class="m-unter" id="mRaeumeR"><li><a href="#" data-ziel="raum" data-raum="Schauraum">Schauraum</a></li><li><a href="#" data-ziel="raum" data-raum="Denkraum">Denkraum</a></li><li><a href="#" data-ziel="raum" data-raum="Werkraum">Werkraum</a></li></ul></li>
         <li><a href="#programm" data-ziel="programm">Programm</a></li>
-        <li><a href="#" data-soon>Über den Kongress</a></li>
+        <li><a href="#ueber" data-ziel="ueber">Über den Kongress</a></li>
         <li class="m-sub m-mehr"><button class="m-sub-knopf" type="button" aria-expanded="false" aria-controls="mMehrR">Menü</button>
           <ul class="m-unter rechts" id="mMehrR"><li><a href="#" data-ziel="neu">Neu beginnen</a></li><li><a href="#" data-soon>Anmeldung</a></li>
             <li class="m-service"><a href="#" data-soon>Impressum</a><span aria-hidden="true"> · </span><a href="#" data-soon>Datenschutz</a></li></ul></li>
@@ -1458,6 +1621,7 @@ bildFenster.addEventListener('click', e => { if (e.target === bildFenster) bildS
 
 /* ---------- Programm 2000 (26.11.) ---------- */
 const programm = $('programm');
+const ueber = $('ueber');   /* 1.12.: Seite 5000 Über den Kongress */
 const RAUMFARBE = { Schauraum:'#F6CD51', Denkraum:'#5191E4', Werkraum:'#7FC150' };   // 70-%-Farben wie die Kreise der Ankunft
 const PROGRAMM = [
   ['Freitag, 5. März 2027', [['09:30','Foyer','Ankommen'],['10:30','Denkraum','Eröffnungsvortrag: Innere Notwendigkeit heute'],['14:00','Schauraum','Langsames Sehen I'],['16:00','Werkraum','Workshop: Farbe hören'],['19:00','Foyer','Apéro']]],
@@ -1556,7 +1720,7 @@ function zeigeRaum(name, ausVerlauf){
     if (a.dataset.raum === name && a.closest('#raum')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('.menue').forEach(menueZu);
   if (bildFenster.open) bildFenster.close();
-  home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; programm.hidden = true;
+  home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; programm.hidden = true; ueber.hidden = true;
   document.documentElement.classList.remove('lock');
   raumSeite.hidden = false; phase = 'raum';
   if (!ausVerlauf) history.pushState({ seite:'raum', raum:name }, '', '#' + name.toLowerCase());
@@ -1652,21 +1816,34 @@ function zeigeProgramm(ausVerlauf){
   if (phase === 'mark' || phase === 'zoom') return;          // während des Festhaltens nicht dazwischen
   document.querySelectorAll('.menue').forEach(menueZu);
   if (bildFenster.open) bildFenster.close();
-  home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; $('raum').hidden = true;
+  home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; $('raum').hidden = true; ueber.hidden = true;
   document.documentElement.classList.remove('lock');
   programm.hidden = false; phase = 'programm';
   if (!ausVerlauf) history.pushState({ seite:'programm' }, '', '#programm');
   window.scrollTo(0, 0); programm.focus({ preventScroll:true });
+}
+/* Über den Kongress (1.12.): gleiche Logik wie das Programm, Adresse #ueber */
+function zeigeUeber(ausVerlauf){
+  if (phase === 'mark' || phase === 'zoom') return;          // während des Festhaltens nicht dazwischen
+  document.querySelectorAll('.menue').forEach(menueZu);
+  if (bildFenster.open) bildFenster.close();
+  home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; $('raum').hidden = true; programm.hidden = true;
+  document.documentElement.classList.remove('lock');
+  ueber.hidden = false; phase = 'ueber';
+  if (!ausVerlauf) history.pushState({ seite:'ueber' }, '', '#ueber');
+  window.scrollTo(0, 0); ueber.focus({ preventScroll:true });
 }
 /* Wege im Menü und auf den Seiten */
 document.addEventListener('click', e => {
   const z = e.target.closest('[data-ziel]'); if (!z) return;
   e.preventDefault();
   if (z.dataset.ziel === 'programm') zeigeProgramm();
+  else if (z.dataset.ziel === 'ueber') zeigeUeber();
   else if (z.dataset.ziel === 'neu') restart();
   else if (z.dataset.ziel === 'raum'){ const k = z.closest('.karte'); if (k) raumTor(z.dataset.raum, k.querySelector('.flaeche')); else zeigeRaum(z.dataset.raum); }
 });
 $('wmP').addEventListener('click', e => { e.preventDefault(); restart(); });
+$('wmU').addEventListener('click', e => { e.preventDefault(); restart(); });
 
 /* Raum-Felder: Maus darüber dreht, nach 3 s geht es in den Raum; Maus vorher weg dreht zurück.
    Klick / Enter führt sofort, Tippen dreht und führt kurz danach weiter. */
@@ -1791,7 +1968,7 @@ function restart(ausVerlauf){
   gesture.reset(); actives = []; score = [0,0,0]; userForms = 0; travel = 0; liveTime = 0; autoCount = 0;
   paintCtx.globalCompositeOperation = 'source-over'; paintCtx.globalAlpha = 1;
   paintCtx.fillStyle = '#fff'; paintCtx.fillRect(0, 0, W, H);
-  ankunft.hidden = true; ankunft.classList.remove('pre'); programm.hidden = true; raumSeite.hidden = true; $('raumTor').hidden = true;
+  ankunft.hidden = true; ankunft.classList.remove('pre'); programm.hidden = true; ueber.hidden = true; raumSeite.hidden = true; $('raumTor').hidden = true;
   document.querySelectorAll('#raum .rf.dreht').forEach(b => b._drehen(false)); filtere('Alle');
   stage.style.transition = 'none'; stage.style.transform = ''; stage.style.transformOrigin = '';
   fly.hidden = true; fly.classList.remove('on'); fly.style.transform = 'none'; wordCv.hidden = true; veil.style.transition = 'none'; veil.style.opacity = 0;
@@ -1805,7 +1982,7 @@ function restart(ausVerlauf){
   resetLead(); if (!debugBox.hidden) showDebug();
 }
 $('wm').addEventListener('click', e => { e.preventDefault(); restart(); });
-document.querySelectorAll('#ankunft [data-soon], #homeChrome [data-soon], #programm [data-soon], #raum [data-soon]').forEach(el => el.addEventListener('click', e => e.preventDefault()));
+document.querySelectorAll('#ankunft [data-soon], #homeChrome [data-soon], #programm [data-soon], #ueber [data-soon], #raum [data-soon]').forEach(el => el.addEventListener('click', e => e.preventDefault()));
 window.addEventListener('resize', () => { if (phase === 'ankunft') drawBand(); });
 
 /* ---------- Wischreihe: vorderste Karte markieren ---------- */
@@ -1957,13 +2134,13 @@ requestAnimationFrame(render);
 
 /* ---------- Zurück / Vorwärts im Browser (27.11.) ----------
    Die Website ist eine einzige Seite: jeder Wechsel (Ankunft, Programm, Raum, Neu beginnen) bekommt einen Eintrag im Verlauf,
-   damit der Zurück-Knopf zur vorigen Ansicht führt statt die Website zu verlassen. Adressen: #ankunft, #programm, #schauraum … */
+   damit der Zurück-Knopf zur vorigen Ansicht führt statt die Website zu verlassen. Adressen: #ankunft, #programm, #ueber, #schauraum … */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function zeigeAnkunft(){
   if (!picture || !spot) return restart(true);               // ohne eigenes Bild gibt es keine Ankunft → Home
   document.querySelectorAll('.menue').forEach(menueZu);
   if (bildFenster.open) bildFenster.close();
-  programm.hidden = true; raumSeite.hidden = true; home.hidden = true; homeChrome.classList.add('aus');
+  programm.hidden = true; ueber.hidden = true; raumSeite.hidden = true; home.hidden = true; homeChrome.classList.add('aus');
   document.documentElement.classList.remove('lock');
   ankunft.hidden = false; ankunft.classList.remove('pre','spaet'); phase = 'ankunft';
   window.scrollTo(0, 0); drawBand(); kreisLage(); raeumePlatz(); kreisZeigen(); ankunft.focus({ preventScroll:true });
@@ -1973,6 +2150,7 @@ addEventListener('popstate', e => {
   const st = e.state || { seite:'home' };
   if (st.seite === 'raum') zeigeRaum(st.raum, true);
   else if (st.seite === 'programm') zeigeProgramm(true);
+  else if (st.seite === 'ueber') zeigeUeber(true);
   else if (st.seite === 'ankunft') zeigeAnkunft();
   else restart(true);
 });
@@ -1982,6 +2160,7 @@ addEventListener('popstate', e => {
   const raum = Object.keys(RAEUME).find(r => r.toLowerCase() === h);
   if (raum){ history.replaceState({ seite:'raum', raum }, '', '#' + h); zeigeRaum(raum, true); }
   else if (h === 'programm'){ history.replaceState({ seite:'programm' }, '', '#programm'); zeigeProgramm(true); }
+  else if (h === 'ueber'){ history.replaceState({ seite:'ueber' }, '', '#ueber'); zeigeUeber(true); }
   else history.replaceState({ seite:'home' }, '', location.pathname + location.search);
 })();
 </script>
