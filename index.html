@@ -12,7 +12,8 @@
    alle Links «Über den Kongress» führen dorthin. Home-Leitsatz neu: «Dein Blick malt. Dein Kongress beginnt, wie du schaust.»
    (Desktop zwei Zeilen, Mobile drei Zeilen).
    1.12. später: Home-Kopf neu. Vor dem Malen nur «Überspringen» → Klick zeigt Räume · Programm · Über den Kongress.
-   Beim Malen nur «Menü» (öffnet dieselben Punkte); «Hier verweilen →» erscheint oben links neben dem Menü statt unten.
+   Beim Malen nur «Menü» (öffnet dieselben Punkte, rechtsbündig); «Hier verweilen →» erscheint links neben dem Menü statt unten,
+   in der Grösse des Menüs und ohne Drehung. Desktop: «Überspringen» blendet «Dein Blick malt …» aus.
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
    26.11. Abend: Raumseiten 1100 Schauraum · 1200 Denkraum · 1300 Werkraum (Figma «05 Gestaltung», Desktop 758:661 / 768:528 / 768:689,
    Mobile 780:593 / 781:625 / 781:843). Wege: Raum-Felder, Menü «Räume», Raumkarten der Ankunft, Raumname im Programm.
@@ -137,20 +138,27 @@ html.lock,html.lock body{overflow:hidden}
 .h-sub{position:relative}
 .h-sub.offen>.h-sub-knopf{text-decoration:underline;text-underline-offset:5px}
 .h-sub.offen .h-unter{display:flex;flex-direction:column;gap:8px}
-.h-nav:not(.malen) .h-unter{position:absolute;top:calc(100% + 12px);left:-24px;padding:16px 24px;background:#fff;border:1px solid var(--linie);border-radius:8px}
-.h-nav.malen .h-liste{position:absolute;top:calc(100% + 28px);right:-24px;flex-direction:column;gap:12px;padding:20px 24px;
+.h-nav:not(.malen) .h-unter{position:absolute;top:calc(100% + 12px);right:-24px;align-items:flex-end;text-align:right;padding:16px 24px;background:#fff;border:1px solid var(--linie);border-radius:8px}
+.h-nav.malen .h-liste{position:absolute;top:calc(100% + 24px);right:-24px;flex-direction:column;align-items:flex-end;text-align:right;gap:12px;padding:20px 24px;
   background:#fff;border:1px solid var(--linie);border-radius:8px;min-width:200px}
-.h-nav.malen .h-unter{padding:8px 0 0 16px}
-/* «Hier verweilen →» sitzt in der Leiste: gleiches Feld, kleiner */
-#homeChrome .h-oben .weiter{position:relative;left:auto;bottom:auto;margin:0;width:208px;height:48px}
-#homeChrome .h-oben .weiter .rf-vorn{font-size:16px;line-height:24px}
+.h-nav.malen .h-knopf{min-width:5.2em;text-align:right}   /* «Menü» ↔ «Schliessen» ohne dass «Hier verweilen» springt */
+.h-nav.malen .h-sub{display:flex;flex-direction:column;align-items:flex-end}
+.h-nav.malen .h-unter{padding:8px 0 0;align-items:flex-end}   /* rechtsbündig wie das Menü der übrigen Seiten */
+/* «Hier verweilen →» sitzt in der Leiste (1.12., Nicolas): Schrift wie das Menü (Light, Desktop 14/20, Mobile 16/24),
+   schmale Pille mit der Farblinie, ohne Drehung. Pfeil bleibt: er zeigt, dass es weitergeht (wie alle Pfeil-Links). */
+#homeChrome .h-oben .weiter{position:relative;left:auto;bottom:auto;margin:0;width:auto;height:auto;perspective:none}
+#homeChrome .h-oben .weiter .rf-dreh{position:static;transform:none!important;transition:none}
+#homeChrome .h-oben .weiter .rf-vorn{position:relative;inset:auto;padding:6px 16px;border-width:1.5px;border-radius:999px;
+  font-size:14px;line-height:20px;font-weight:300;backface-visibility:visible;-webkit-backface-visibility:visible}
+#homeChrome .h-oben .weiter .rf-rueck{display:none}
+#homeChrome .h-oben .weiter:hover .rf-vorn>span:not(.pfeil),#homeChrome .h-oben .weiter:focus-visible .rf-vorn{text-decoration:underline;text-underline-offset:5px}
+#homeChrome .h-oben .weiter:focus-visible{outline:none}
 @media (max-width:767px){
   .h-oben{top:max(20px,env(safe-area-inset-top,0px));right:32px;gap:16px}
   .h-oben .h-nav{font-size:16px;line-height:24px}
   .h-nav.offen .h-liste{gap:20px}
   .h-nav.malen .h-liste{top:calc(100% + 24px)}
-  .h-nav:not(.malen) .h-sub:first-child .h-unter{left:-16px}
-  #homeChrome .h-oben .weiter{width:176px;height:44px;margin:0}
+  #homeChrome .h-oben .weiter .rf-vorn{padding:6px 14px;font-size:16px;line-height:24px}
 }
 /* Fenster mit dem ganzen Bild */
 /* Fenster = Karte (25.11.): das ganze Bild mit runden Ecken und Linie wie die Raumkarten, quer auf Desktop, hoch auf dem Handy.
@@ -655,7 +663,7 @@ button.pz-det{border:0;background:none;color:var(--ink);font:inherit;font-size:1
 </main>
 <div id="homeChrome">
   <div class="h-oben">
-    <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn">Hier verweilen<span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
+    <button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Hier verweilen</span><span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button>
     <nav class="h-nav" id="hNav" aria-label="Schnellzugang">
       <button class="h-knopf" id="hKnopf" type="button" aria-expanded="false" aria-controls="hListe">Überspringen</button>
       <ul class="h-liste" id="hListe">
@@ -2092,7 +2100,10 @@ hKnopf.addEventListener('click', () => {
   if (!auf){ hZu(); return; }
   hNav.classList.add('offen'); hKnopf.setAttribute('aria-expanded','true');
   if (hNav.classList.contains('malen')) hKnopf.textContent = 'Schliessen';   // wie das Menü der übrigen Seiten
-  if (!hNav.classList.contains('malen')) hNav.querySelector('.h-liste a, .h-liste button').focus({ preventScroll:true });   // «Überspringen» verschwindet → Fokus auf den ersten Punkt
+  if (!hNav.classList.contains('malen')){
+    hNav.querySelector('.h-liste a, .h-liste button').focus({ preventScroll:true });
+    if (matchMedia('(min-width:768px)').matches) leadTop.classList.add('out');   // 1.12.: Desktop – «Überspringen» blendet den Satz aus
+  }   // «Überspringen» verschwindet → Fokus auf den ersten Punkt
 });
 hNav.querySelectorAll('.h-sub-knopf').forEach(b => b.addEventListener('click', () => {
   const li = b.parentElement, o = !li.classList.contains('offen'); hUnterZu(); li.classList.toggle('offen', o); b.setAttribute('aria-expanded', String(o)); }));
@@ -2165,13 +2176,10 @@ function weiterLinie(now){   // höchstens alle 0,6 s: welche Farbe sieht man im
     winkel += 180; d.style.transform = `rotateY(${winkel}deg)`; hinweis.classList.toggle('dreht', an);
     if (!an) clearTimeout(uhr);
   };
-  hinweis.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hinweis._drehen(true); });
-  hinweis.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hinweis._drehen(false); });
+  /* 1.12.: ohne Drehung – Klick / Tippen hält das Bild direkt fest */
   hinweis.addEventListener('click', e => {
     clearTimeout(uhr);
-    const kind = e.pointerType === 'touch' || e.pointerType === 'pen' ? 'touch' : 'mouse';
-    if (kind === 'touch' && !hinweis.classList.contains('dreht')){ hinweis._drehen(true); uhr = setTimeout(() => commit(kind), reduced.matches ? 0 : 700); }
-    else commit(kind);
+    commit(e.pointerType === 'touch' || e.pointerType === 'pen' ? 'touch' : 'mouse');
   });
 }
 function placeHint(){
