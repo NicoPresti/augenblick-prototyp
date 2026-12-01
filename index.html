@@ -13,7 +13,7 @@
    (Desktop zwei Zeilen, Mobile drei Zeilen).
    1.12. später: Home-Kopf neu. Vor dem Malen nur «Überspringen» → Klick zeigt Räume · Programm · Über den Kongress.
    Beim Malen nur «Menü» (öffnet dieselben Punkte, rechtsbündig); «Hier verweilen →» erscheint links neben dem Menü statt unten,
-   in der Grösse des Menüs und ohne Drehung. Desktop: «Überspringen» blendet «Dein Blick malt …» aus.
+   in der Grösse des Menüs und ohne Drehung.
    1.12. später: Der Satz bleibt stehen, bis man klickt/tippt (erst dann wird gemalt); «Fahr langsam …» entfällt;
    «Hier verweilen →» sitzt oben links in der Ecke.
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
@@ -126,25 +126,23 @@ html.lock,html.lock body{overflow:hidden}
 #homeChrome .weiter .rf-vorn{border:2px solid var(--lc,var(--linie));transition:border-color .8s ease}   /* 27.11.: Linie zeigt live die Farbe, die im Bild vorherrscht */   /* 27.11.: Rückseite in voller Farbe 70 % statt Textur */
 @media (max-width:767px){#homeChrome .weiter{flex:none;width:220px;margin-left:-110px;bottom:calc(max(24px,env(safe-area-inset-bottom,0px)) + 52px)}}
 /* 1.12.: Home-Kopf. Eine Leiste oben rechts: [Hier verweilen →] [Navigation].
-   Vor dem Malen: nur «Überspringen»; Klick ersetzt es durch Räume · Programm · Über den Kongress (in der Zeile, Räume mit Untermenü).
-   Beim Malen (.malen): nur «Menü»; Klick öffnet dieselben Punkte als Kästchen darunter (wie das Menü der übrigen Seiten). */
+   Vor dem Malen: nur «Überspringen»; Klick öffnet darunter das Kästchen Räume · Programm · Über den Kongress (rechtsbündig),
+   der Satz «Dein Blick malt …» bleibt stehen. Beim Malen (.malen): nur «Menü» (offen: «Schliessen»), gleiches Kästchen. */
 .h-oben{position:absolute;z-index:3;top:24px;right:max(32px,calc((100% - 1248px)/2));display:flex;align-items:center;gap:32px}
 .h-oben .h-nav{position:relative;top:auto;right:auto;display:block;font-size:14px;line-height:20px}
 .h-knopf,.h-sub-knopf{padding:0;border:0;background:none;font:inherit;font-weight:300;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .h-knopf:hover,.h-knopf:focus-visible,.h-sub-knopf:hover,.h-sub-knopf:focus-visible{text-decoration:underline;text-underline-offset:5px}
 .h-liste,.h-unter{list-style:none;margin:0;padding:0;pointer-events:auto}
 .h-liste,.h-unter{display:none}
-.h-nav.offen .h-liste{display:flex;gap:32px;white-space:nowrap}
-.h-nav.offen:not(.malen) .h-knopf{display:none}
+.h-nav.offen .h-liste{display:flex;white-space:nowrap}
 .h-sub{position:relative}
 .h-sub.offen>.h-sub-knopf{text-decoration:underline;text-underline-offset:5px}
 .h-sub.offen .h-unter{display:flex;flex-direction:column;gap:8px}
-.h-nav:not(.malen) .h-unter{position:absolute;top:calc(100% + 12px);right:-24px;align-items:flex-end;text-align:right;padding:16px 24px;background:#fff;border:1px solid var(--linie);border-radius:8px}
-.h-nav.malen .h-liste{position:absolute;top:calc(100% + 24px);right:-24px;flex-direction:column;align-items:flex-end;text-align:right;gap:12px;padding:20px 24px;
+.h-nav .h-liste{position:absolute;top:calc(100% + 24px);right:-24px;flex-direction:column;align-items:flex-end;text-align:right;gap:12px;padding:20px 24px;
   background:#fff;border:1px solid var(--linie);border-radius:8px;min-width:200px}
 .h-nav.malen .h-knopf{min-width:5.2em;text-align:right}   /* «Menü» ↔ «Schliessen» ohne dass «Hier verweilen» springt */
-.h-nav.malen .h-sub{display:flex;flex-direction:column;align-items:flex-end}
-.h-nav.malen .h-unter{padding:8px 0 0;align-items:flex-end}   /* rechtsbündig wie das Menü der übrigen Seiten */
+.h-nav .h-sub{display:flex;flex-direction:column;align-items:flex-end}
+.h-nav .h-unter{padding:8px 0 0;align-items:flex-end}   /* rechtsbündig wie das Menü der übrigen Seiten */
 /* «Hier verweilen →» sitzt in der Leiste (1.12., Nicolas): Schrift wie das Menü (Light, Desktop 14/20, Mobile 16/24),
    schmale Pille mit der Farblinie, ohne Drehung. Pfeil bleibt: er zeigt, dass es weitergeht (wie alle Pfeil-Links). */
 #homeChrome .weiter{position:absolute;top:18px;left:max(32px,calc((100% - 1248px)/2));bottom:auto;margin:0;width:auto;height:auto;perspective:none}   /* oben links in der Ecke, mittig zur Menüzeile */
@@ -157,8 +155,6 @@ html.lock,html.lock body{overflow:hidden}
 @media (max-width:767px){
   .h-oben{top:max(20px,env(safe-area-inset-top,0px));right:32px;gap:16px}
   .h-oben .h-nav{font-size:16px;line-height:24px}
-  .h-nav.offen .h-liste{gap:20px}
-  .h-nav.malen .h-liste{top:calc(100% + 24px)}
   #homeChrome .weiter{top:max(13px,env(safe-area-inset-top,0px));left:32px}
   #homeChrome .weiter .rf-vorn{padding:6px 14px;font-size:16px;line-height:24px}
 }
@@ -2100,10 +2096,6 @@ hKnopf.addEventListener('click', () => {
   if (!auf){ hZu(); return; }
   hNav.classList.add('offen'); hKnopf.setAttribute('aria-expanded','true');
   if (hNav.classList.contains('malen')) hKnopf.textContent = 'Schliessen';   // wie das Menü der übrigen Seiten
-  if (!hNav.classList.contains('malen')){
-    hNav.querySelector('.h-liste a, .h-liste button').focus({ preventScroll:true });
-    if (matchMedia('(min-width:768px)').matches) leadTop.classList.add('out');   // 1.12.: Desktop – «Überspringen» blendet den Satz aus
-  }   // «Überspringen» verschwindet → Fokus auf den ersten Punkt
 });
 hNav.querySelectorAll('.h-sub-knopf').forEach(b => b.addEventListener('click', () => {
   const li = b.parentElement, o = !li.classList.contains('offen'); hUnterZu(); li.classList.toggle('offen', o); b.setAttribute('aria-expanded', String(o)); }));
