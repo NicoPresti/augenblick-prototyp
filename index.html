@@ -15,7 +15,8 @@
    Beim Malen nur «Menü» (öffnet dieselben Punkte, rechtsbündig); «Hier verweilen →» erscheint links neben dem Menü statt unten,
    in der Grösse des Menüs und ohne Drehung.
    1.12. später: Der Satz bleibt stehen, bis man klickt/tippt (erst dann wird gemalt); «Fahr langsam …» entfällt;
-   «Hier verweilen →» sitzt oben links in der Ecke.
+   «Hier verweilen →» sitzt oben links in der Ecke. Ankunft: Kreis «Dein Bild ansehen» erscheint beim ersten Hinunterscrollen.
+   Räume/alle Seiten: kein seitliches Verschieben mehr (overflow-x: clip).
    27.11.: Home – Leitsatz als Text («Dein Blick malt. Halt an, wann du willst.»), Feld «Hier verweilen →», Farbausgleich, Streifen rechts behoben.
    26.11. Abend: Raumseiten 1100 Schauraum · 1200 Denkraum · 1300 Werkraum (Figma «05 Gestaltung», Desktop 758:661 / 768:528 / 768:689,
    Mobile 780:593 / 781:625 / 781:843). Wege: Raum-Felder, Menü «Räume», Raumkarten der Ankunft, Raumname im Programm.
@@ -36,6 +37,10 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--white);color:var(--ink);font-family:var(--text)}
+/* 1.12.: Seiten lassen sich nicht mehr seitlich verschieben (Schleier und Galerie ragen über den Rand → weisser Streifen).
+   clip statt hidden, damit «position:sticky» (Kreis auf der Ankunft) weiter funktioniert. */
+html,body{overflow-x:hidden;overflow-x:clip}
+#ankunft,#programm,#ueber,#raum{overflow-x:clip}
 html.lock,html.lock body{overflow:hidden}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -1593,10 +1598,7 @@ function kreisZeigen(){ clearTimeout(kreisUhr); kreisUhr = 0; kreisSpur.classLis
 function kreisVerstecken(){ clearTimeout(kreisUhr); kreisUhr = 0; kreisSpur.classList.remove('da'); }
 function kreisLesen(){   // läuft beim Scrollen und nach dem Einblenden der Ankunft
   if (phase !== 'ankunft' || kreisSpur.classList.contains('da')) return;
-  const r = $('zitatBlock').getBoundingClientRect(), sichtbar = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-  if (sichtbar >= r.height*0.6){
-    if (!kreisUhr){ kreisUhr = setTimeout(kreisZeigen, 3000); }
-  } else { clearTimeout(kreisUhr); kreisUhr = 0; }
+  if (scrollY > 24) kreisZeigen();   // 1.12.: sofort beim ersten Hinunterscrollen (vorher: Zitat sichtbar + 3 s warten); Einblenden wie gehabt
 }
 addEventListener('scroll', kreisLesen, { passive:true });
 addEventListener('resize', () => { if (phase === 'ankunft') kreisLage(); });
