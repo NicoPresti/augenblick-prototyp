@@ -64,6 +64,10 @@ html.lock,html.lock body{overflow:hidden}
 /* 27.11.: Leitsatz als Text statt SVG (Figma 797:2550, «Farbsatz · D3 Subtle», Bree Light 70/90 bei 1440 px) */
 #leadSatz{margin:0;font-family:"bree",var(--text);font-weight:300;font-size:clamp(30px,4.86vw,70px);line-height:1.286;color:var(--ink);text-align:center}
 #leadSatz br.lm{display:none}
+/* 4.12.: Fährt die Maus über den Satz, rückt er leicht näher – Einladung zum Klicken, ohne Worte. Nur mit Maus, vor dem ersten Klick. */
+#leadSatz{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+#leadSatz.nah{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){#leadSatz{transition:none}#leadSatz.nah{transform:none}}
 @media (max-width:767px){#leadSatz br.lm{display:inline}}   /* 1.12.: Mobile drei Zeilen */
 @keyframes introIn{to{opacity:1}}
 /* Wortmarke beim Festhalten: erscheint über dem Bild, gleitet dann an ihren Platz in der Ankunft */
@@ -2083,12 +2087,12 @@ document.querySelectorAll('.karte').forEach(k => {
 });
 
 /* ---------- Einstieg: Leitsatz + Handlungszeile gehen mit der ersten Bewegung ---------- */
-const leadTop = $('leadTop');
+const leadTop = $('leadTop'); const leadSatz = $('leadSatz');
 const hNav = $('hNav'), hKnopf = $('hKnopf');
 let topGone = false, topStart = null;
 function dismissTop(){ if (topGone) return; topGone = true; leadTop.classList.add('out'); hModus(true); }
 function updateLead(){ if (userForms > 0) dismissTop(); }
-function resetLead(){ topGone = false; topStart = null; leadTop.classList.remove('out'); hModus(false); }
+function resetLead(){ topGone = false; topStart = null; leadTop.classList.remove('out'); leadSatz.classList.remove('nah'); hModus(false); }
 /* 1.12.: Home-Navigation – vor dem Malen «Überspringen», beim Malen «Menü» */
 function hUnterZu(){ hNav.querySelectorAll('.h-sub.offen').forEach(x => { x.classList.remove('offen'); x.querySelector('.h-sub-knopf').setAttribute('aria-expanded','false'); }); }
 function hZu(){ hNav.classList.remove('offen'); hKnopf.setAttribute('aria-expanded','false'); if (hNav.classList.contains('malen')) hKnopf.textContent = 'Menü'; hUnterZu(); }
@@ -2106,6 +2110,13 @@ document.addEventListener('click', e => { if (hNav.contains(e.target)) return; i
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !homeChrome.classList.contains('aus')){ if (hNav.classList.contains('malen')) hZu(); else hUnterZu(); } });
 /* 1.12.: Der Satz bleibt, bis man klickt oder tippt. Dieser erste Klick öffnet nur die Fläche – er malt nicht und hält nichts fest. */
 let gateKlick = false;
+/* 4.12.: Satz rückt näher, solange die Maus darüber ist (der Satz selbst nimmt keine Maus an, daher über die Fläche geprüft) */
+home.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const r = leadSatz.getBoundingClientRect(), drin = !topGone && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  leadSatz.classList.toggle('nah', drin);
+});
+home.addEventListener('pointerleave', () => leadSatz.classList.remove('nah'));
 home.addEventListener('pointerdown', () => { if (!topGone){ gateKlick = true; dismissTop(); } });
 
 /* ---------- Ereignisse (unverändert: Malen = jede Bewegung, Festhalten = ruhiger Klick / Tippen) ---------- */
