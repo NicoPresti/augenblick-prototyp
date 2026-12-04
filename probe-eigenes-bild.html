@@ -1025,11 +1025,6 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
     </div>
   </header>
   <div class="r-inhalt">
-    <section class="r-galerie" aria-labelledby="rGalTitel">
-      <div class="r-galkopf"><h2 id="rGalTitel"></h2>
-        <div class="r-galnav"><button type="button" id="rGalZurueck" aria-label="Vorheriges Bild" style="--dx:-6px"><span aria-hidden="true">←</span></button><button type="button" id="rGalWeiter" aria-label="Nächstes Bild" style="--dx:6px"><span aria-hidden="true">→</span></button></div></div>
-      <div class="r-bilder" id="rBilder"></div>
-    </section>
     <section class="r-hero" aria-labelledby="rTitel">
       <div class="r-titelblock">
         <p class="rubrik" id="rRubrik"></p>
@@ -1045,6 +1040,11 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
     <section class="r-prog" aria-labelledby="rProgTitel">
       <h2 id="rProgTitel"></h2>
       <ol id="rListe"></ol>
+    </section>
+    <section class="r-galerie" aria-labelledby="rGalTitel">
+      <div class="r-galkopf"><h2 id="rGalTitel"></h2>
+        <div class="r-galnav"><button type="button" id="rGalZurueck" aria-label="Vorheriges Bild" style="--dx:-6px"><span aria-hidden="true">←</span></button><button type="button" id="rGalWeiter" aria-label="Nächstes Bild" style="--dx:6px"><span aria-hidden="true">→</span></button></div></div>
+      <div class="r-bilder" id="rBilder"></div>
     </section>
     <div class="schluss"><ul class="weiter-liste" id="rWeiter"></ul></div>
     <footer class="fuss">
@@ -1948,7 +1948,7 @@ function raumEigen(name){
   if (!picture) return;
   const w = raumSeite.clientWidth, h = tex.offsetHeight || 1000;
   const sp = findSpot(picture, FARBNR[name], w, h);
-  if (!sp || sp.dom < 0.06) return;   // zu wenig von dieser Farbe im eigenen Bild → Textur
+  if (!sp) return;   // 4.12.: keine Schwelle – wer ein eigenes Bild hat, sieht es immer (Stelle mit am meisten Raumfarbe)
   zeichneAusschnitt(cv, sp, w, h); cv.style.height = h + 'px'; cv.hidden = false; raumSeite.classList.add('mit-bild');
 }
 function bandEigen(cv, ganz){
@@ -1959,8 +1959,8 @@ function bandEigen(cv, ganz){
                   : findSpot(picture, spot ? spot.color : 0, w, h);                       // Über: die Stelle deiner Farbe
   zeichneAusschnitt(cv, sp, w, h);
 }
-function scheibe(){   // Über den Kongress: unscharf → scharf beim Lesen (Kandinsky: Fensterscheibe → offene Tür)
-  if (phase !== 'ueber') return;
+function scheibe(){   // (aus) Über den Kongress: unscharf → scharf beim Lesen – 4.12.: vorerst nicht verwendet
+  return;
   const p = Math.max(0, Math.min(1, scrollY / 420));
   $('uEigen').style.filter = p >= 1 ? 'none' : `blur(${(18*(1-p)).toFixed(1)}px)`;
   $('uScheibe').style.opacity = (0.45*(1-p)).toFixed(3);
@@ -1980,7 +1980,7 @@ function eigenesBild(){
   kreisBild();
   if (phase === 'raum') raumEigen(raumAktuell);
   if (phase === 'programm') bandEigen($('pEigen'), true);
-  if (phase === 'ueber'){ bandEigen($('uEigen'), false); scheibe(); }
+  if (phase === 'ueber') bandEigen($('uEigen'), true);   // 4.12.: wie im Programm, das ganze Bild
 }
 addEventListener('resize', () => { if (['raum','programm','ueber'].includes(phase)) eigenesBild(); });
 /* 4.12. (2): Kreis «Zur Anmeldung» am Seitenende (Räume, Programm, Über den Kongress) */
