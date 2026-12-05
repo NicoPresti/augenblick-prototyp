@@ -217,10 +217,10 @@ html.lock,html.lock body{overflow:hidden}
 #load-error{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--white);padding:16px;margin:0}
 
 /* ---------- Ankunft · erster Bildschirm (Figma 426:43 Desktop / 355:41 Mobile) ---------- */
-#ankunft{position:relative;z-index:20;background:var(--white);transition:opacity .4s ease}
+#ankunft{position:relative;z-index:20;background:var(--white);transition:opacity .65s ease}
 #ankunft.pre{opacity:0;pointer-events:none}
 /* Übergang (25.11.): zuerst erscheint das Bild mit dem Schleier, dann kommt die Schrift dazu */
-#ankunft .kopf nav,#ankunft .benennung,#ankunft .unten,#ankunft .kreis-spur{transition:opacity .5s ease}
+#ankunft .kopf nav,#ankunft .benennung,#ankunft .unten,#ankunft .kreis-spur{transition:opacity .7s ease}
 #ankunft.spaet .kopf nav,#ankunft.spaet .benennung,#ankunft.spaet .unten,#ankunft.spaet .kreis-spur{opacity:0}
 #ankunft:focus{outline:none}
 .kopf{position:relative;z-index:2;display:flex;flex-direction:column;gap:48px;
@@ -770,13 +770,6 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .u-zug a>span{font-size:18px;line-height:28px;text-wrap:pretty}
 /* Ankunft (5.12., Runde 2): statt Rahmen um die Karte ist «Mehr zum …» ein Knopf mit Linie in der Raumfarbe */
 .karte.gelb{--lc:#B58600}.karte.blau{--lc:#0762D9}.karte.gruen{--lc:#48A605}
-/* 5.12. Test «Werk beim Drehen»: dreht eine Karte zurück auf die Vorderseite, zeigt sie statt der Textur ein Werk aus der Galerie
-   des Raums – ganz, nicht beschnitten, auf der Raumfarbe 70 % wie ein Passepartout, Name darunter. Ruhezustand bleibt die Textur. */
-.karte.gelb{--wf:#F6CD51}.karte.blau{--wf:#5191E4}.karte.gruen{--wf:#7FC150}
-.vorn .werk{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14% 12% 9%;background:var(--wf)}
-.vorn .werk[hidden]{display:none}
-.vorn .werk img{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain}
-.vorn .werk figcaption{flex:none;font-size:14px;line-height:20px;color:var(--ink);text-align:center}
 .rueck .pfeil-link{align-self:flex-start;min-height:0;height:2.45em;padding:0 1.2em;border:1.5px solid var(--lc,var(--ink));border-radius:999px;background:#fff;box-sizing:border-box}
 .rueck .pfeil-link:hover .pfeil,.rueck .pfeil-link:focus-visible .pfeil{transform:translateX(4px)}
 .rueck .pfeil-link:hover span:first-child,.rueck .pfeil-link:focus-visible span:first-child{text-underline-offset:5px}
@@ -1578,12 +1571,12 @@ const isMobile = () => matchMedia('(max-width: 767px)').matches;
 const ZNAME = ['Gelb','Blau','Grün'];
 let dbgAt = 0, spot = null, phase = 'paint', timers = [], liveSpotAt = 0, liveSpot = null;
 
-CFG.markIn = 0.6;          // Wortmarke blendet ein (s)
-CFG.markHold = 1.4;        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
+CFG.markIn = 0.8;          // Wortmarke blendet ein (s)
+CFG.markHold = 2.2;        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
 CFG.markHoldDebug = 4.5;   // mit Debug-Ansicht etwas länger, damit man den Rahmen sieht
-CFG.zoomDur = 1.0;         // Zoom und Gleiten der Wortmarke (s), sanft auslaufend
+CFG.zoomDur = 1.4;         // Zoom und Gleiten der Wortmarke (s), sanft auslaufend
 CFG.zoomEase = 'cubic-bezier(.45,0,.15,1)';
-CFG.revealDur = 0.4;       // Ankunft blendet ein (s)
+CFG.revealDur = 0.65;       // Ankunft blendet ein (s)
 CFG.zoom = { min: 1.2, maxMobile: 1.6, maxDesktop: 1.8, steps: 8, minPainted: 0.35, abzug: 0.18 };  // 21.11.: weniger Zoom (vorher 2 / 2,5)
 CFG.grid = 32;             // Raster für die Suche (Felder pro Seite)
 
@@ -1906,7 +1899,7 @@ const RAEUME = {
       ['Sa 10:00','Ein Bild, eine Stunde','Jonas Arbenz','Ihr bleibt eine ganze Stunde vor einem einzigen Gemälde. Zwischendurch erzählt Jonas Arbenz, was er als Maler sieht: wie eine Fläche entsteht, warum eine Farbe kippt. Dann wird es wieder still.'],
       ['So 10:00','Langsames Sehen II','Mira Hollenstein','Die zweite Runde, mit anderen Bildern. Wer am Freitag dabei war, merkt vielleicht, dass das Schauen leichter fällt. Neue Gäste sind genauso willkommen.']],
     galTitel:'Wo Gelb zu leuchten beginnt.',
-    galerie:[['gelb-1-assenza.jpg','Emanuela Assenza',500,390],['gelb-2-giacometti.jpg','Augusto Giacometti',640,640],['gelb-3-kandinsky.jpg','Wassily Kandinsky',380,526],['gelb-4-klee.jpg','Paul Klee',480,640],['gelb-5-giacometti.jpg','Augusto Giacometti',643,640]] },
+    galerie:[['gelb-1-kandinsky.jpg','Wassily Kandinsky',380,526],['gelb-2-rothko.jpg','Mark Rothko',358,453],['gelb-3-graubner.jpg','Gotthard Graubner',461,640],['gelb-4-scully.jpg','Sean Scully',300,640],['gelb-5-giacometti.jpg','Augusto Giacometti',643,640]] },
   Denkraum: { cls:'raum-blau', hell:true, kreis:'#5191E4', rubrik:'Denkraum · Ergründen',
     titel:'Haben wir das abstrakte Sehen verlernt?',
     a1:'Ungegenständliche Kunst gilt als kühl und schwer zugänglich. Doch das Auge ist keine Kamera. Es greift nach Formen, Richtungen und Farben, lange bevor wir etwas benennen. Schon Kinder erkennen ein Gesicht in drei Strichen. Vielleicht zeigt abstrakte Kunst also nichts Fremdes, sondern die erste Schicht unseres eigenen Sehens. Warum fällt es uns dann so schwer, nichts zu erkennen?',
@@ -1918,7 +1911,7 @@ const RAEUME = {
       ['So 11:30','Vortrag: Konkret, konstruktiv, konzeptuell','Lea Brunner','Drei Wörter, die oft verwechselt werden. Der Vortrag zeigt an Beispielen, was sie unterscheidet und warum das beim Schauen hilft.'],
       ['So 14:00','Abschlussgespräch: Was haben wir gesehen?',null,'Zum Schluss kommen die drei Räume zusammen. Was hast du gesehen, was hat sich verändert? Mitwirkende und Gäste erzählen, offen und ohne fertiges Ergebnis.','mit allen Mitwirkenden']],
     galTitel:'Wie weit reicht ein Blau?',
-    galerie:[['blau-1-giacometti.jpg','Augusto Giacometti',622,640],['blau-2-assenza.jpg','Emanuela Assenza',944,640],['blau-3-af-klint.jpg','Hilma af Klint',384,520],['blau-4-kandisky.jpg','Wassily Kandinsky',624,449]] },
+    galerie:[['blau-1-kandinsky.jpg','Wassily Kandinsky',627,640],['blau-2-miro.jpg','Joan Miró',800,614],['blau-3-klein.jpg','Yves Klein',349,425],['blau-4-scully.jpg','Sean Scully',567,640],['blau-5-assenza.jpg','Emanuela Assenza',944,640]] },
   Werkraum: { cls:'raum-gruen', hell:true, kreis:'#7FC150', rubrik:'Werkraum · Gestalten',
     titel:'Wer malt, sieht anders.',
     a1:'Sobald du malst, meldet sich eine zweite Stimme. Sie fragt, ob das gut ist. Lass sie warten. Trag Farbe auf, setz eine Linie, nimm etwas weg. Tritt zurück und schau, was entstanden ist. So lernst du das Sehen von innen kennen, als etwas, das du selbst tust. Was verändert sich, wenn du selbst Farbe aufträgst?',
@@ -1929,7 +1922,7 @@ const RAEUME = {
       ['Sa 16:00','Workshop: Punkt, Linie, Fläche','Jonas Arbenz','Ein Bild aus drei Elementen bauen: Setz einen Punkt, zieh eine Linie, leg eine Fläche. Dabei merkst du, wie jede Entscheidung alles andere verändert.'],
       ['Täglich','Tritt zurück: zehn Minuten mit deinem eigenen Bild',null,'Während des ganzen Kongresses steht dein Platz im Werkraum offen. Nimm dir zehn Minuten, mal ohne Anleitung und schau dann aus ein paar Schritten Abstand auf dein Bild.','offen, ohne Anleitung']],
     galTitel:'Schau, wie andere Grün auftragen.',
-    galerie:[['gruen-1-af-klint.jpg','Hilma af Klint',457,640],['gruen-2-kandinsky.jpg','Wassily Kandinsky',478,640],['gruen-3-rozanova.jpg','Olga Rozanova',444,640],['gruen-4-holzel.jpg','Adolf Hölzel',484,640]] }
+    galerie:[['gruen-1-af-klint.jpg','Hilma af Klint',457,640],['gruen-2-mitchell.jpg','Joan Mitchell',1200,630],['gruen-3-kandinsky.jpg','Wassily Kandinsky',478,640],['gruen-4-rothko.jpg','Mark Rothko',396,562],['gruen-5-scully.jpg','Sean Scully',421,475]] }
 };
 let raumAktuell = null;
 function zeigeRaum(name, ausVerlauf){
@@ -2037,7 +2030,8 @@ function raumTor(name, karte, pille){   // 5.12. (6): pille = Knopf am Ende des 
   const farbe = `rgb(${getComputedStyle(t).getPropertyValue('--rgb').trim()})`;
   const r = karte.getBoundingClientRect(), dur = 950, ease = 'cubic-bezier(.45,0,.15,1)';
   const box = q => ({ left:q.x+'px', top:q.y+'px', width:q.w+'px', height:q.h+'px' });
-  const von = box({ x:r.left, y:r.top, w:r.width, h:r.height }), nach = box({ x:0, y:0, w:innerWidth, h:innerHeight });
+  const rand = Math.round(Math.min(innerWidth, 1440) * 0.12);   // 5.12. (13): über den Rand hinaus, wegen der weichen Kante
+  const von = box({ x:r.left, y:r.top, w:r.width, h:r.height }), nach = box({ x:-rand, y:-rand, w:innerWidth + 2*rand, h:innerHeight + 2*rand });
   Object.assign(t.style, nach); t.style.opacity = 1;
   karte.style.visibility = 'hidden';   // Originalkarte weg, sonst blitzt ihre Schrift auf, wenn das Tor quer steht
   t.animate([von, nach], { duration:dur, easing:ease });
@@ -2060,10 +2054,16 @@ function torWachsen(t, vorn, el, farbe, dur, weiter){
   const lc = getComputedStyle(el).getPropertyValue('--lc').trim() || farbe;
   const nach = getComputedStyle(el, '::after'), schonFarbig = el.matches(':hover') && nach.content !== 'none' && parseFloat(nach.opacity) > .5;
   const weiss = farbe === '#fff';
-  vorn.animate(weiss
-    ? [{ backgroundColor:'#fff', borderColor:'transparent' }, { backgroundColor:'#fff', borderColor:'transparent' }]   // 5.12. (8): nur Weiss, keine wachsende Linie
-    : [{ backgroundColor: schonFarbig ? farbe : '#fff', borderColor:lc }, { backgroundColor:farbe, borderColor:farbe }],
-    { duration: weiss ? dur : dur*0.4, easing:'ease-out', fill:'forwards' });
+  /* 5.12. (13): weiche, verschwommene Ränder wie die Schleier der Seiten – die wachsende Fläche wird unscharf (einfache Farbfläche,
+     darum auch in Safari leicht). Sie wächst über den Bildschirmrand hinaus, damit am Ende nichts durchscheint. Die Linie löst sich auf. */
+  const start = weiss ? '#fff' : (schonFarbig ? farbe : '#fff'), ziel = weiss ? '#fff' : farbe;
+  vorn.animate([
+      { backgroundColor:start, borderColor: weiss ? 'transparent' : lc },
+      { backgroundColor:ziel, borderColor:'transparent', offset:.35 },
+      { backgroundColor:ziel, borderColor:'transparent' }],
+    { duration:dur, easing:'ease-out', fill:'forwards' });
+  const unschaerfe = Math.round(Math.min(innerWidth, 1440) * 0.035);
+  t.animate([{ filter:'blur(0px)' }, { filter:`blur(${unschaerfe}px)`, offset:.3 }, { filter:`blur(${unschaerfe}px)` }], { duration:dur, easing:'ease-out', fill:'forwards' });
   const g = vorn.animate([{ opacity:1 }, { opacity:1 }], { duration:dur });
   g.onfinish = () => {
     weiter();
@@ -2077,7 +2077,8 @@ function weissTor(el, weiter, rad){
   const vorn = t.querySelector('.rt-vorn'); t.className = ''; t.hidden = false;
   const r = el.getBoundingClientRect(), dur = 800, ease = 'cubic-bezier(.45,0,.15,1)';
   const box = q => ({ left:q.x+'px', top:q.y+'px', width:q.w+'px', height:q.h+'px' });
-  const von = box({ x:r.left, y:r.top, w:r.width, h:r.height }), nach = box({ x:0, y:0, w:innerWidth, h:innerHeight });
+  const rand = Math.round(Math.min(innerWidth, 1440) * 0.12);   // 5.12. (13): über den Rand hinaus, wegen der weichen Kante
+  const von = box({ x:r.left, y:r.top, w:r.width, h:r.height }), nach = box({ x:-rand, y:-rand, w:innerWidth + 2*rand, h:innerHeight + 2*rand });
   Object.assign(t.style, nach); t.style.opacity = 1; el.style.visibility = 'hidden';
   t.animate([von, nach], { duration:dur, easing:ease });
   t.querySelectorAll('.rt-vorn,.rt-rueck').forEach(f => f.animate([{ borderRadius:(rad ?? r.height/2)+'px' }, { borderRadius:'0px' }], { duration:dur, easing:ease, fill:'forwards' }));
@@ -2361,27 +2362,11 @@ window.addEventListener('resize', () => { if (phase === 'ankunft') drawBand(); }
 })();
 /* ---------- Raumkarten: Überfahren macht die Karte grösser, Klick/Tippen dreht; Maus raus dreht zurück zur Farbe.
    Die Drehung geht immer weiter in dieselbe Richtung (0 → 180 → 360 …), nie zurück (25.11.) ---------- */
-const KARTEN_WERK = true;   // 5.12. Test: false = Karten zeigen vorne immer die Textur
 document.querySelectorAll('.karte').forEach(k => {
   const f = k.querySelector('.flaeche'), d = k.querySelector('.dreh');
   let start = null, winkel = 0;
-  /* 5.12. Test «Werk beim Drehen»: beim Zurückdrehen das nächste Werk aus RAEUME[raum].galerie (der Reihe nach) */
-  const raum = k.querySelector('[data-raum]')?.dataset.raum;
-  const werk = document.createElement('figure'); werk.className = 'werk'; werk.hidden = true;
-  werk.innerHTML = '<img alt="" decoding="async" draggable="false"><figcaption></figcaption>';
-  k.querySelector('.vorn')?.append(werk);
-  let wi = 0;
-  const galerieVon = () => (KARTEN_WERK && raum && typeof RAEUME !== 'undefined' && RAEUME[raum]) ? RAEUME[raum].galerie : null;
-  const vorladen = () => { const g = galerieVon(); if (g) new Image().src = 'bild/' + g[wi % g.length][0]; };
-  const naechstesWerk = () => {
-    const g = galerieVon(); if (!g || reduced.matches) return;
-    const [datei, wer] = g[wi % g.length]; wi++;
-    werk.querySelector('img').src = 'bild/' + datei; werk.querySelector('img').alt = 'Werk von ' + wer;
-    werk.querySelector('figcaption').textContent = wer; werk.hidden = false;
-  };
   const setze = o => {
     if (k.classList.contains('offen') === o) return;
-    if (o) vorladen(); else naechstesWerk();   // Vorderseite ist beim Zurückdrehen abgewandt: Werk wechselt unsichtbar
     winkel += 180; d.style.transform = `rotateY(${winkel}deg)`;
     k.classList.toggle('offen', o); f.setAttribute('aria-expanded', String(o));
   };
