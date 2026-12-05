@@ -813,6 +813,16 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
    (0,08 em) nach oben – unten etwas Innenabstand, Höhe bleibt gleich. */
 .anm-knopf,.weiter-liste a.wk,.p-filter .rf-vorn,.rueck .pfeil-link{padding-bottom:.16em}
 @media (min-width:768px){#homeChrome .h-weiter .weiter .rf-vorn{padding-bottom:.16em}}
+
+/* 5.12. (4): Pfeil «→» ersetzt durch eine schlanke Spitze «>» (gleiche Linie wie der Chevron zum Aufklappen, nach rechts) */
+.pfeil{display:inline-flex;align-items:center}
+.pfeil .pf{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pfeil-abst{margin-left:.35em}
+/* Alle Knöpfe mit grauer Linie (neutral); Raumziele behalten ihre Raumfarbe */
+.anm-knopf{border-color:#B9BEB2}
+.p-filter .rf-alle .rf-vorn{border-color:#B9BEB2}
+.p-filter .rf-alle.aktiv .rf-vorn{border-color:var(--ink)}
+.cta .weiter-liste{margin:0}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
   width:250px;font-variant-numeric:tabular-nums;pointer-events:none;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 #0001,0 6px 24px #0000001a}
@@ -831,7 +841,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   </div>
 </main>
 <div id="homeChrome">
-  <div class="h-weiter" id="hWeiter"><button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Speichern und weiter</span><span class="pfeil" aria-hidden="true">&nbsp;→</span></span><span class="rf-rueck" aria-hidden="true"></span></span></button><a class="h-skip" id="hSkip" href="#programm">Überspringen</a></div>
+  <div class="h-weiter" id="hWeiter"><button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Speichern und weiter</span><span class="pfeil pfeil-abst" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></span><span class="rf-rueck" aria-hidden="true"></span></span></button><a class="h-skip" id="hSkip" href="#programm">Überspringen</a></div>
   <div class="h-oben">
     <nav class="h-nav" id="hNav" aria-label="Schnellzugang">
       <a class="h-knopf" id="hKnopf" href="#programm">Überspringen</a>
@@ -890,7 +900,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
             <div class="vorn"><img src="bild/textur-gelb.jpg" alt="" width="395" height="557"></div>
             <div class="rueck">
               <div><p class="frage">Wie lange kannst<br>du bei einer Farbe bleiben?</p><p class="klar">Ausgewählte Gemälde, ungestört und ohne Erklärtafeln. Geführte Runden im langsamen Schauen, mehrmals täglich.</p></div>
-              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Schauraum"><span>Mehr zum Schauraum</span><span class="pfeil" aria-hidden="true">→</span></a>
+              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Schauraum"><span>Mehr zum Schauraum</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a>
             </div>
           </div>
         </div>
@@ -902,7 +912,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
             <div class="vorn"><img src="bild/textur-blau.jpg" alt="" width="395" height="557"></div>
             <div class="rueck">
               <div><p class="frage">Warum fällt es<br class="bd"> uns<br class="bm"> so schwer,<br class="bd"> nichts<br class="bm"> zu erkennen?</p><p class="klar">Vorträge und Gespräche aus Kunstgeschichte, Philosophie und Wahrnehmungsforschung. Verständlich, auch ohne Vorwissen.</p></div>
-              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Denkraum"><span>Mehr zum Denkraum</span><span class="pfeil" aria-hidden="true">→</span></a>
+              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Denkraum"><span>Mehr zum Denkraum</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a>
             </div>
           </div>
         </div>
@@ -914,7 +924,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
             <div class="vorn"><img src="bild/textur-gruen.jpg" alt="" width="395" height="557"></div>
             <div class="rueck">
               <div><p class="frage">Was verändert sich,<br class="bd"> wenn du selbst<br class="bd"> Farbe aufträgst?</p><p class="klar">Workshops mit Künstler:innen: malen, schichten, zurücktreten. Material ist da, Erfahrung brauchst du keine.</p></div>
-              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Werkraum"><span>Mehr zum Werkraum</span><span class="pfeil" aria-hidden="true">→</span></a>
+              <a class="pfeil-link" href="#" data-ziel="raum" data-raum="Werkraum"><span>Mehr zum Werkraum</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a>
             </div>
           </div>
         </div>
@@ -922,7 +932,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
       </article>
       </div>
     </section>
-    <div class="cta"><a class="pfeil-link" href="#programm" data-ziel="programm"><span>Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true">→</span></a></div>
+    <div class="cta"><ul class="weiter-liste"><li><a class="wk" href="#programm" data-ziel="programm" style="--lc:#B9BEB2"><span class="wl-t">Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li></ul></div>
     <footer class="fuss">
       <nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav>
       <div class="f-rechts"><a href="#" data-soon>Instagram</a></div>
@@ -950,7 +960,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   <div class="p-inhalt">
     <section class="p-hero" aria-labelledby="pTitel">
       <h1 id="pTitel">Drei Tage, in denen der Blick zur Ruhe kommt.</h1>
-      <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true">→</span></a></div>
+      <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></div>
       <p class="p-leit">Noch nie gab es so viele Bilder – und so wenig Zeit, sie wirklich zu sehen. Ungegenständliche Kunst stellt sich dieser Eile entgegen: Sie zeigt nichts, was wir schnell erkennen könnten, und gibt dem Blick so seine Zeit zurück. Drei Tage lang verweilst, ergründest und gestaltest du – im Schauraum, im Denkraum und im Werkraum, so wie es dich gerade zieht.</p>
     </section>
     <div class="p-prog">
@@ -962,7 +972,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
       </nav>
       <div id="pTage"></div>
     </div>
-    <div class="schluss"><ul class="weiter-liste"><li><a class="wk" href="#ueber" data-ziel="ueber" style="--lc:#B9BEB2"><span class="wl-t">Über den Kongress</span><span class="pfeil" aria-hidden="true">→</span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#F2B807"><span class="wl-t">Schauraum · Verweilen</span><span class="pfeil" aria-hidden="true">→</span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Denkraum" style="--lc:#0762D9"><span class="wl-t">Denkraum · Ergründen</span><span class="pfeil" aria-hidden="true">→</span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Werkraum" style="--lc:#48A605"><span class="wl-t">Werkraum · Gestalten</span><span class="pfeil" aria-hidden="true">→</span></a></li></ul></div>
+    <div class="schluss"><ul class="weiter-liste"><li><a class="wk" href="#ueber" data-ziel="ueber" style="--lc:#B9BEB2"><span class="wl-t">Über den Kongress</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#F2B807"><span class="wl-t">Schauraum · Verweilen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Denkraum" style="--lc:#0762D9"><span class="wl-t">Denkraum · Ergründen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Werkraum" style="--lc:#48A605"><span class="wl-t">Werkraum · Gestalten</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li></ul></div>
     <footer class="fuss">
       <nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav>
       <div class="f-rechts"><a href="#" data-soon>Instagram</a></div>
@@ -990,7 +1000,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   <div class="u-inhalt">
     <section class="u-hero" aria-labelledby="uTitel">
       <h1 id="uTitel">Ein Kongress über das Sehen.</h1>
-      <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true">→</span></a></div>
+      <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></div>
       <p class="u-einl">«Augenblick» ist ein Kongress zur kulturellen Relevanz ungegenständlicher Kunst. Das klingt nach Fachwelt. Gemeint ist etwas, das dich jeden Tag betrifft: wie du schaust.</p>
     </section>
     <section class="u-ab" aria-labelledby="uT1">
@@ -1089,7 +1099,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
       <div class="r-titelblock">
         <p class="rubrik" id="rRubrik"></p>
         <h1 id="rTitel"></h1>
-        <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true">→</span></a></div>
+        <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></div>
       </div>
       <div class="r-text">
         <p class="r-a1" id="rA1"></p>
@@ -1806,7 +1816,7 @@ function baueProgramm(){
     const e = RAEUME[raum] ? RAEUME[raum].prog.find(p => p[1] === titel) : null;
     const text = e ? e[3] : (FOYER[titel] || ''), person = e && e[2];
     const wer = person ? `<div class="pz-person"><p><b>${person}</b></p><p>${PERSON[person] || ''}</p></div>` : '';
-    const weiter = RAEUME[raum] ? `<a class="pfeil-link" href="#" data-ziel="raum" data-raum="${raum}"><span>Zum ${raum}</span><span class="pfeil" aria-hidden="true">→</span></a>` : '';
+    const weiter = RAEUME[raum] ? `<a class="pfeil-link" href="#" data-ziel="raum" data-raum="${raum}"><span>Zum ${raum}</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a>` : '';
     const id = 'pMehr' + (n++);
     return `<li class="pz" data-raum="${raum}"><span class="pz-zeit">${zeit}</span><span class="pz-raum">${r}</span><p class="pz-titel">${titel}</p>`
       + `<button class="pz-det" type="button" aria-expanded="false" aria-controls="${id}" aria-label="Mehr"><svg class="chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 7.5 10 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
@@ -1879,8 +1889,8 @@ function zeigeRaum(name, ausVerlauf){
   }).join('');
   $('rGalTitel').textContent = R.galTitel;
   /* 4.12. (2): Ende der Raumseite – gemeinsames Programm (grau) + die zwei anderen Räume */
-  $('rWeiter').innerHTML = `<li><a class="wk" href="#programm" data-ziel="programm" style="--lc:${GRAU}"><span class="wl-t">Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true">→</span></a></li>`
-    + Object.keys(RAEUME).filter(n => n !== name).map(n => `<li><a class="wk" href="#" data-ziel="raum" data-raum="${n}" style="--lc:${RAUMLINIE[n]}"><span class="wl-t">${RAEUME[n].rubrik}</span><span class="pfeil" aria-hidden="true">→</span></a></li>`).join('');
+  $('rWeiter').innerHTML = `<li><a class="wk" href="#programm" data-ziel="programm" style="--lc:${GRAU}"><span class="wl-t">Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`
+    + Object.keys(RAEUME).filter(n => n !== name).map(n => `<li><a class="wk" href="#" data-ziel="raum" data-raum="${n}" style="--lc:${RAUMLINIE[n]}"><span class="wl-t">${RAEUME[n].rubrik}</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`).join('');
   $('rBilder').innerHTML = R.galerie.map(([datei, wer, w, h]) =>
     `<figure style="--r:${(w/h).toFixed(4)}"><img src="bild/${datei}" alt="Werk von ${wer}" draggable="false" width="${w}" height="${h}" decoding="async"><figcaption>${wer}</figcaption></figure>`).join('');
   $('rBilder').scrollLeft = 0;
