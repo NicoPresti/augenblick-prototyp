@@ -553,14 +553,12 @@ br.bm{display:none}
    Alle anderen Seiten (Räume, Programm, Über den Kongress, Anmeldung): 75 % = Desktop 226 / Mobile 150, in einer Zeile mit der Navigation. */
 .kopf.klein{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:32px}
 /* 4.12. (2): Übrige Seiten ebenfalls mit der Treppe, 75 % der Ankunft (Desktop 353 / Mobile 235). Die Satz-Variante erscheint nur im Übergang. */
-.kopf.klein .wm,.kopf.klein .wm img{width:353px;padding:0}
+.kopf.klein .wm,.kopf.klein .wm img{width:280px;padding:0}   /* 4.12. (5): alle Seiten ausser Ankunft gleich klein */
 /* Datum immer direkt nach dem ersten Titel der Seite (T4, wie «Über den Kongress») */
 .seiten-datum{margin:0;font-weight:700;font-size:22px;line-height:28px}
-#programm .kopf.klein .wm,#programm .kopf.klein .wm img,#ueber .kopf.klein .wm,#ueber .kopf.klein .wm img{width:280px}   /* 4.12. (3): «Augenblick» ca. 180 px */
 @media (max-width:767px){
   .kopf.klein{gap:16px}
-  .kopf.klein .wm,.kopf.klein .wm img{width:235px}
-  #programm .kopf.klein .wm,#programm .kopf.klein .wm img,#ueber .kopf.klein .wm,#ueber .kopf.klein .wm img{width:200px}
+  .kopf.klein .wm,.kopf.klein .wm img{width:180px}   /* 4.12. (5): Handy kleiner – «Augenblick» ca. 115 px, ruhig neben «Menü» */
   .seiten-datum{font-size:19px;line-height:24px}
 }
 
@@ -736,7 +734,16 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .p-filter .rf-rueck{display:none}
 .p-filter .rf-alle .rf-vorn{border:2px solid var(--linie)}
 .p-filter .rf-alle.aktiv .rf-vorn{border-color:var(--ink)}
+/* 4.12. (5): Filter kleiner und in der Schrift der Navigation (Light 16/24), damit sie sich vom Knopf «Zur Anmeldung» (Regular 18, Ink-Linie, Pfeil) unterscheiden */
+.p-filter{gap:12px}
+.p-filter .rf{width:auto;height:40px}
+.p-filter .rf-dreh{position:relative;inset:auto;height:100%}
+.p-filter .rf-vorn{position:relative;inset:auto;height:100%;padding:0 20px;border-radius:20px;font-size:16px;line-height:24px;font-weight:300}
+.p-filter .rf-alle{width:auto}
 @media (max-width:767px){
+  .p-filter{gap:8px}
+  .p-filter .rf{height:36px}
+  .p-filter .rf-vorn{padding:0 12px;border-radius:18px;font-size:15px;line-height:20px}
   .eigen-band{height:280px;margin-top:24px}
   .eigen-band::before{height:80px}.eigen-band::after{height:100px}
   #programm .p-inhalt,#ueber .u-inhalt{padding-top:32px}
