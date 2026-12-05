@@ -217,10 +217,10 @@ html.lock,html.lock body{overflow:hidden}
 #load-error{position:fixed;left:16px;bottom:16px;z-index:70;background:var(--white);padding:16px;margin:0}
 
 /* ---------- Ankunft · erster Bildschirm (Figma 426:43 Desktop / 355:41 Mobile) ---------- */
-#ankunft{position:relative;z-index:20;background:var(--white);transition:opacity .9s ease}
+#ankunft{position:relative;z-index:20;background:var(--white);transition:opacity .4s ease}
 #ankunft.pre{opacity:0;pointer-events:none}
 /* Übergang (25.11.): zuerst erscheint das Bild mit dem Schleier, dann kommt die Schrift dazu */
-#ankunft .kopf nav,#ankunft .benennung,#ankunft .unten,#ankunft .kreis-spur{transition:opacity .9s ease}
+#ankunft .kopf nav,#ankunft .benennung,#ankunft .unten,#ankunft .kreis-spur{transition:opacity .5s ease}
 #ankunft.spaet .kopf nav,#ankunft.spaet .benennung,#ankunft.spaet .unten,#ankunft.spaet .kreis-spur{opacity:0}
 #ankunft:focus{outline:none}
 .kopf{position:relative;z-index:2;display:flex;flex-direction:column;gap:48px;
@@ -856,6 +856,10 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   .p-filter .rf:not(.rf-alle):hover .rf-vorn,.weiter-liste a.wk[data-raum]:hover{animation:schriftWeg 1.4s ease both}
   .weiter-liste a.wk[data-raum]:hover::after{animation:fillEin .6s ease .75s both}
 }
+/* 5.12. (8): Programm – mehr Raum zwischen dem letzten Punkt eines Tages und dem nächsten Tag; «Alle» aktiv = schwarze Linie, keine Fläche */
+#pTage{display:flex;flex-direction:column;gap:96px}
+@media (max-width:767px){#pTage{gap:64px}}
+.p-filter .rf-alle.aktiv .rf-vorn{background:#fff;border-color:var(--ink)}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
   width:250px;font-variant-numeric:tabular-nums;pointer-events:none;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 #0001,0 6px 24px #0000001a}
@@ -1551,12 +1555,12 @@ const isMobile = () => matchMedia('(max-width: 767px)').matches;
 const ZNAME = ['Gelb','Blau','Grün'];
 let dbgAt = 0, spot = null, phase = 'paint', timers = [], liveSpotAt = 0, liveSpot = null;
 
-CFG.markIn = 1.0;          // Wortmarke blendet ein (s)
-CFG.markHold = 2.6;        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
+CFG.markIn = 0.6;          // Wortmarke blendet ein (s)
+CFG.markHold = 1.4;        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
 CFG.markHoldDebug = 4.5;   // mit Debug-Ansicht etwas länger, damit man den Rahmen sieht
-CFG.zoomDur = 1.6;         // Zoom und Gleiten der Wortmarke (s), sanft auslaufend
+CFG.zoomDur = 1.0;         // Zoom und Gleiten der Wortmarke (s), sanft auslaufend
 CFG.zoomEase = 'cubic-bezier(.45,0,.15,1)';
-CFG.revealDur = 0.9;       // Ankunft blendet ein (s)
+CFG.revealDur = 0.4;       // Ankunft blendet ein (s)
 CFG.zoom = { min: 1.2, maxMobile: 1.6, maxDesktop: 1.8, steps: 8, minPainted: 0.35, abzug: 0.18 };  // 21.11.: weniger Zoom (vorher 2 / 2,5)
 CFG.grid = 32;             // Raster für die Suche (Felder pro Seite)
 
@@ -2034,7 +2038,7 @@ function torWachsen(t, vorn, el, farbe, dur, weiter){
   const nach = getComputedStyle(el, '::after'), schonFarbig = el.matches(':hover') && nach.content !== 'none' && parseFloat(nach.opacity) > .5;
   const weiss = farbe === '#fff';
   vorn.animate(weiss
-    ? [{ backgroundColor:'#fff', borderColor:lc }, { backgroundColor:'#fff', borderColor:lc, offset:.6 }, { backgroundColor:'#fff', borderColor:'#fff' }]
+    ? [{ backgroundColor:'#fff', borderColor:'transparent' }, { backgroundColor:'#fff', borderColor:'transparent' }]   // 5.12. (8): nur Weiss, keine wachsende Linie
     : [{ backgroundColor: schonFarbig ? farbe : '#fff', borderColor:lc }, { backgroundColor:farbe, borderColor:farbe }],
     { duration: weiss ? dur : dur*0.4, easing:'ease-out', fill:'forwards' });
   const g = vorn.animate([{ opacity:1 }, { opacity:1 }], { duration:dur });
