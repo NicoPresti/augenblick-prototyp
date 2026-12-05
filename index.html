@@ -801,11 +801,18 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   .u-zug b,.u-zug a>span{font-size:16px;line-height:24px}
   .m-knopf{display:block;width:44px;height:44px;margin:-10px -10px 0 auto;display:grid;place-items:center}
   .kopf.klein .wm,.kopf.klein .wm img{width:144px}   /* 5.12.: ab Räume 20 % kleiner (180 → 144) */
-  .h-weiter{top:max(13px,env(safe-area-inset-top,0px));bottom:auto;left:auto;right:32px;transform:none;gap:16px}   /* 5.12. (2): Mobile oben rechts statt unten */
-  #homeChrome .h-weiter .weiter{height:40px}
-  #homeChrome .h-weiter .weiter .rf-vorn{padding:0 18px;font-size:16px;line-height:24px}
+  /* 5.12. (3): Mobile oben – «Speichern und weiter →» links bündig, «Überspringen» rechts; Knopf wie von Anfang an (Bree Light 16/24, schmale Pille) */
+  .h-weiter{top:max(13px,env(safe-area-inset-top,0px));bottom:auto;left:32px;right:32px;transform:none;justify-content:space-between;gap:16px}
+  #homeChrome .h-weiter .weiter{height:auto}
+  #homeChrome .h-weiter .weiter .rf-vorn{height:auto;padding:5px 14px 8px;font-size:16px;line-height:24px;font-weight:300}
+  .h-skip{font-weight:300}
   .h-skip{font-size:16px;line-height:24px}
 }
+
+/* 5.12. (3): Schrift in den Knöpfen sass optisch zu tief (Bree hat oben viel Raum in der Zeile). Alle Knöpfe/Pillen: Inhalt um ca. 1,5 px
+   (0,08 em) nach oben – unten etwas Innenabstand, Höhe bleibt gleich. */
+.anm-knopf,.weiter-liste a.wk,.p-filter .rf-vorn,.rueck .pfeil-link{padding-bottom:.16em}
+@media (min-width:768px){#homeChrome .h-weiter .weiter .rf-vorn{padding-bottom:.16em}}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
   width:250px;font-variant-numeric:tabular-nums;pointer-events:none;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 #0001,0 6px 24px #0000001a}
