@@ -874,7 +874,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 /* 5.12. (11): Raum-Knöpfe – untere Linie verschwand in Safari, sobald die Textur kam (1,5-px-Linie liegt auf einem halben Pixel,
    die maskierte Ebene deckte sie beim Zusammensetzen ab; die Filter mit 2-px-Linie waren nicht betroffen).
    Die Ebenen halten jetzt 1 px Abstand zur Linie, der Knopf wird als Ganzes gezeichnet. */
-.weiter-liste a.wk[data-raum]{transform:translateZ(0)}
+/* 5.12. (12): ohne eigene Ebene (translateZ) – diese rundete die 1,5-px-Linie unten auf einen dünneren Strich */
 .weiter-liste a.wk[data-raum]::before,.weiter-liste a.wk[data-raum]::after{inset:1px}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
