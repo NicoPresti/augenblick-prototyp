@@ -843,8 +843,15 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   0%{opacity:.9;-webkit-mask-position:100% 0;mask-position:100% 0}
   55%{opacity:.9;-webkit-mask-position:0 0;mask-position:0 0}
   100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}
+/* 5.12. (6): bleibt die Maus darauf, steht der Knopf danach in der Raumfarbe 70 % (wie Raumkopf und Kreise) */
+#programm .p-filter .rf[data-raum="Schauraum"],#programm .weiter-liste a.wk[data-raum="Schauraum"]{--fill:#F6CD51}
+#programm .p-filter .rf[data-raum="Denkraum"],#programm .weiter-liste a.wk[data-raum="Denkraum"]{--fill:#5191E4}
+#programm .p-filter .rf[data-raum="Werkraum"],#programm .weiter-liste a.wk[data-raum="Werkraum"]{--fill:#7FC150}
+#programm .p-filter .rf:not(.rf-alle) .rf-vorn::after,#programm .weiter-liste a.wk[data-raum]::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--fill);opacity:0}
+@keyframes fillEin{from{opacity:0}to{opacity:1}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   #programm .p-filter .rf:not(.rf-alle):hover .rf-vorn::before,#programm .weiter-liste a.wk[data-raum]:hover::before{animation:texWisch 1.4s ease-out both}
+  #programm .p-filter .rf:not(.rf-alle):hover .rf-vorn::after,#programm .weiter-liste a.wk[data-raum]:hover::after{animation:fillEin .6s ease .75s both}
 }
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
@@ -1992,7 +1999,7 @@ const zugEnde = () => { if (!zug) return; zug = null; const l = galerie.scrollLe
 galerie.addEventListener('pointerup', zugEnde); galerie.addEventListener('pointercancel', zugEnde);
 
 /* Raum-Tor (Experiment): Karte → Raum */
-function raumTor(name, karte){
+function raumTor(name, karte, pille){   // 5.12. (6): pille = Knopf am Ende des Programms – ohne Drehung, die Fläche wächst in der Raumfarbe
   const R = RAEUME[name], t = $('raumTor');
   if (!R || !karte || reduced.matches || phase === 'mark' || phase === 'zoom') return zeigeRaum(name);
   const d = t.querySelector('.rt-dreh'), vorn = t.querySelector('.rt-vorn');
@@ -2004,7 +2011,20 @@ function raumTor(name, karte){
   Object.assign(t.style, nach); t.style.opacity = 1;
   karte.style.visibility = 'hidden';   // Originalkarte weg, sonst blitzt ihre Schrift auf, wenn das Tor quer steht
   t.animate([von, nach], { duration:dur, easing:ease });
-  t.querySelectorAll('.rt-vorn,.rt-rueck').forEach(f => f.animate([{ borderRadius:'8px' }, { borderRadius:'0px' }], { duration:dur, easing:ease, fill:'forwards' }));
+  const rad0 = pille ? (r.height/2)+'px' : '8px';
+  t.querySelectorAll('.rt-vorn,.rt-rueck').forEach(f => f.animate([{ borderRadius:rad0 }, { borderRadius:'0px' }], { duration:dur, easing:ease, fill:'forwards' }));
+  if (pille){
+    const lc = getComputedStyle(karte).getPropertyValue('--lc').trim() || farbe;
+    const schonFarbig = karte.matches(':hover') && parseFloat(getComputedStyle(karte, '::after').opacity) > .5;
+    vorn.animate([{ backgroundColor: schonFarbig ? farbe : '#fff', borderColor: lc }, { backgroundColor:farbe, borderColor:farbe }], { duration:dur*0.4, easing:'ease-out', fill:'forwards' });
+    const g = vorn.animate([{ opacity:1 }, { opacity:1 }], { duration:dur });
+    g.onfinish = () => {
+      zeigeRaum(name);
+      const aus = t.animate([{ opacity:1 }, { opacity:0 }], { duration:700, easing:'ease', fill:'forwards' });
+      aus.onfinish = () => { t.hidden = true; t.getAnimations({ subtree:true }).forEach(x => x.cancel()); karte.style.visibility = ''; };
+    };
+    return;
+  }
   vorn.animate([{ backgroundColor:'#fff', borderColor:'#d9ddd2' }, { backgroundColor:farbe, borderColor:farbe }], { duration:dur*0.5, easing:'ease-in', fill:'forwards' });   // Weiss → Raumfarbe bis zur Kante
   const a = d.animate([{ transform:'rotateY(0deg)' }, { transform:'rotateY(180deg)' }], { duration:dur, easing:ease, fill:'forwards' });
   a.onfinish = () => {
@@ -2099,7 +2119,7 @@ document.addEventListener('click', e => {
   if (z.dataset.ziel === 'programm') zeigeProgramm();
   else if (z.dataset.ziel === 'ueber') zeigeUeber();
   else if (z.dataset.ziel === 'neu') restart();
-  else if (z.dataset.ziel === 'raum'){ const k = z.closest('.karte'); if (k) raumTor(z.dataset.raum, k.querySelector('.flaeche')); else zeigeRaum(z.dataset.raum); }
+  else if (z.dataset.ziel === 'raum'){ const k = z.closest('.karte'); if (k) raumTor(z.dataset.raum, k.querySelector('.flaeche')); else if (z.matches('#programm .weiter-liste a.wk')) raumTor(z.dataset.raum, z, true); else zeigeRaum(z.dataset.raum); }
 });
 $('wmP').addEventListener('click', e => { e.preventDefault(); restart(); });
 $('wmU').addEventListener('click', e => { e.preventDefault(); restart(); });
