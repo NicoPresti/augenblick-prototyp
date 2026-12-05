@@ -860,6 +860,15 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 #pTage{display:flex;flex-direction:column;gap:96px}
 @media (max-width:767px){#pTage{gap:64px}}
 .p-filter .rf-alle.aktiv .rf-vorn{background:#fff;border-color:var(--ink)}
+/* 5.12. (9): Test Programmseite – die Farbtextur wischt einmal Knopf für Knopf durch, wenn die Reihe ins Bild kommt
+   (Raum-Knöpfe am Seitenende beim Hinunterscrollen, Filter kurz nach dem Öffnen). Schrift bleibt stehen, keine Farbfläche. */
+@keyframes texWischEinmal{
+  0%{opacity:.9;-webkit-mask-position:100% 0;mask-position:100% 0}
+  50%{opacity:.9;-webkit-mask-position:0 0;mask-position:0 0}
+  100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:no-preference){
+  #programm .wisch .rf:not(.rf-alle) .rf-vorn::before,#programm .wisch a.wk[data-raum]::before{animation:texWischEinmal 1.4s ease-out calc(var(--i,0) * .15s) both}
+}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
   width:250px;font-variant-numeric:tabular-nums;pointer-events:none;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 #0001,0 6px 24px #0000001a}
@@ -2117,13 +2126,31 @@ document.querySelectorAll('.u-fq-knopf').forEach(b => b.addEventListener('click'
   const auf = b.getAttribute('aria-expanded') !== 'true';
   $(b.getAttribute('aria-controls')).hidden = !auf; b.setAttribute('aria-expanded', String(auf));
 }));
+
+/* 5.12. (9): Textur-Wisch beim Erscheinen (Test nur Programm). Einmal pro Besuch; danach wird die Klasse entfernt, damit Darüberfahren normal läuft. */
+const wischAus = (el, n) => setTimeout(() => el.classList.remove('wisch'), 1400 + n*150 + 100);
+function wischStart(el){
+  if (!el || el._gewischt || reduced.matches) return;
+  el._gewischt = true;
+  const ks = [...el.querySelectorAll('.rf:not(.rf-alle), a.wk[data-raum]')];
+  ks.forEach((k, i) => k.style.setProperty('--i', i));
+  el.classList.add('wisch'); wischAus(el, ks.length);
+}
+const wischBeob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) wischStart(e.target); }), { threshold:.35 });
+wischBeob.observe(document.querySelector('#programm .schluss .weiter-liste'));
+function wischNeu(){   // beim Öffnen des Programms: wieder bereit, Filter laufen kurz nach dem Öffnen
+  const f = document.querySelector('#programm .p-filter'), l = document.querySelector('#programm .schluss .weiter-liste');
+  [f, l].forEach(x => { x._gewischt = false; x.classList.remove('wisch'); });
+  wischBeob.unobserve(l); wischBeob.observe(l);
+  setTimeout(() => { if (phase === 'programm') wischStart(f); }, 700);
+}
 function zeigeProgramm(ausVerlauf){
   if (phase === 'mark' || phase === 'zoom') return;          // während des Festhaltens nicht dazwischen
   document.querySelectorAll('.menue').forEach(menueZu);
   if (bildFenster.open) bildFenster.close();
   home.hidden = true; homeChrome.classList.add('aus'); ankunft.hidden = true; $('raum').hidden = true; ueber.hidden = true;
   document.documentElement.classList.remove('lock');
-  programm.hidden = false; phase = 'programm'; anmStart();
+  programm.hidden = false; phase = 'programm'; anmStart(); wischNeu();
   if (!ausVerlauf) history.pushState({ seite:'programm' }, '', '#programm');
   window.scrollTo(0, 0); programm.focus({ preventScroll:true });
 }
