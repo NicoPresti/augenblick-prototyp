@@ -770,6 +770,13 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .u-zug a>span{font-size:18px;line-height:28px;text-wrap:pretty}
 /* Ankunft (5.12., Runde 2): statt Rahmen um die Karte ist «Mehr zum …» ein Knopf mit Linie in der Raumfarbe */
 .karte.gelb{--lc:#B58600}.karte.blau{--lc:#0762D9}.karte.gruen{--lc:#48A605}
+/* 5.12. Test «Werk beim Drehen»: dreht eine Karte zurück auf die Vorderseite, zeigt sie statt der Textur ein Werk aus der Galerie
+   des Raums – ganz, nicht beschnitten, auf der Raumfarbe 70 % wie ein Passepartout, Name darunter. Ruhezustand bleibt die Textur. */
+.karte.gelb{--wf:#F6CD51}.karte.blau{--wf:#5191E4}.karte.gruen{--wf:#7FC150}
+.vorn .werk{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14% 12% 9%;background:var(--wf)}
+.vorn .werk[hidden]{display:none}
+.vorn .werk img{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain}
+.vorn .werk figcaption{flex:none;font-size:14px;line-height:20px;color:var(--ink);text-align:center}
 .rueck .pfeil-link{align-self:flex-start;min-height:0;height:2.45em;padding:0 1.2em;border:1.5px solid var(--lc,var(--ink));border-radius:999px;background:#fff;box-sizing:border-box}
 .rueck .pfeil-link:hover .pfeil,.rueck .pfeil-link:focus-visible .pfeil{transform:translateX(4px)}
 .rueck .pfeil-link:hover span:first-child,.rueck .pfeil-link:focus-visible span:first-child{text-underline-offset:5px}
@@ -2354,11 +2361,27 @@ window.addEventListener('resize', () => { if (phase === 'ankunft') drawBand(); }
 })();
 /* ---------- Raumkarten: Überfahren macht die Karte grösser, Klick/Tippen dreht; Maus raus dreht zurück zur Farbe.
    Die Drehung geht immer weiter in dieselbe Richtung (0 → 180 → 360 …), nie zurück (25.11.) ---------- */
+const KARTEN_WERK = true;   // 5.12. Test: false = Karten zeigen vorne immer die Textur
 document.querySelectorAll('.karte').forEach(k => {
   const f = k.querySelector('.flaeche'), d = k.querySelector('.dreh');
   let start = null, winkel = 0;
+  /* 5.12. Test «Werk beim Drehen»: beim Zurückdrehen das nächste Werk aus RAEUME[raum].galerie (der Reihe nach) */
+  const raum = k.querySelector('[data-raum]')?.dataset.raum;
+  const werk = document.createElement('figure'); werk.className = 'werk'; werk.hidden = true;
+  werk.innerHTML = '<img alt="" decoding="async" draggable="false"><figcaption></figcaption>';
+  k.querySelector('.vorn')?.append(werk);
+  let wi = 0;
+  const galerieVon = () => (KARTEN_WERK && raum && typeof RAEUME !== 'undefined' && RAEUME[raum]) ? RAEUME[raum].galerie : null;
+  const vorladen = () => { const g = galerieVon(); if (g) new Image().src = 'bild/' + g[wi % g.length][0]; };
+  const naechstesWerk = () => {
+    const g = galerieVon(); if (!g || reduced.matches) return;
+    const [datei, wer] = g[wi % g.length]; wi++;
+    werk.querySelector('img').src = 'bild/' + datei; werk.querySelector('img').alt = 'Werk von ' + wer;
+    werk.querySelector('figcaption').textContent = wer; werk.hidden = false;
+  };
   const setze = o => {
     if (k.classList.contains('offen') === o) return;
+    if (o) vorladen(); else naechstesWerk();   // Vorderseite ist beim Zurückdrehen abgewandt: Werk wechselt unsichtbar
     winkel += 180; d.style.transform = `rotateY(${winkel}deg)`;
     k.classList.toggle('offen', o); f.setAttribute('aria-expanded', String(o));
   };
