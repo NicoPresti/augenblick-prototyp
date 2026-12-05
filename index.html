@@ -868,14 +868,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
   100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){   /* 5.12. (10): nur Mobile, langsamer, deutlich nacheinander */
   #programm .wisch .rf:not(.rf-alle) .rf-vorn::before,#programm .wisch a.wk[data-raum]::before{animation:texWischEinmal 2.2s ease-in-out calc(var(--i,0) * .7s) both}
-  #programm .wisch .rf:not(.rf-alle) .rf-vorn,#programm .wisch a.wk[data-raum]{animation:schriftWegEinmal 2.2s ease calc(var(--i,0) * .7s) both}   /* 5.12. (11): Schrift verschwindet, solange die Textur da ist */
 }
-@keyframes schriftWegEinmal{0%{color:var(--ink)}15%,60%{color:transparent}100%{color:var(--ink)}}
-/* 5.12. (11): Raum-Knöpfe – untere Linie verschwand in Safari, sobald die Textur kam (1,5-px-Linie liegt auf einem halben Pixel,
-   die maskierte Ebene deckte sie beim Zusammensetzen ab; die Filter mit 2-px-Linie waren nicht betroffen).
-   Die Ebenen halten jetzt 1 px Abstand zur Linie, der Knopf wird als Ganzes gezeichnet. */
-.weiter-liste a.wk[data-raum]{transform:translateZ(0)}
-.weiter-liste a.wk[data-raum]::before,.weiter-liste a.wk[data-raum]::after{inset:1px}
 /* ---------- Debug (Taste D) ---------- */
 #debug{position:fixed;left:12px;top:12px;z-index:60;background:#ffffffeb;padding:10px 12px;font-size:12px;line-height:1.35;display:grid;gap:5px;
   width:250px;font-variant-numeric:tabular-nums;pointer-events:none;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 #0001,0 6px 24px #0000001a}
