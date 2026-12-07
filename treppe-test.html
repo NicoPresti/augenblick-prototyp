@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augenblick · Test Farbsatz in Treppe</title>
+<!-- Adobe Fonts: läuft nur auf nicopresti.github.io und localhost -->
+<link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
+<style>
+  :root{
+    --ink:#242823; --muted:#62685E; --line:#D9DDD2;
+    --rand:64px;                 /* Satzkante links */
+    --achse:0px;                 /* wird per JS gemessen: Breite von «Au» */
+    --fs:66px; --lh:1.16;        /* Farbsatz Desktop (D2 Subtle) */
+    --s1:1.5em;                  /* Einzug Zeile 1 rechts der Achse */
+    --s3:3em;                    /* Sprung Zeile 3 nach der grossen Pause */
+    --v06:#F0F6EB; --v18:#D6EBC7; --v70:#7FC150; --voll:#48A605;
+  }
+  body.gelb{--v06:#FEF8E6; --v18:#FCEFC3; --v70:#F6CD51; --voll:#F2B807;}
+  body.blau{--v06:#E7F0FC; --v18:#C2D8F6; --v70:#5191E4; --voll:#0762D9;}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"bree-serif","Bree Serif",Georgia,serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+
+  /* ---------- Steuerung ---------- */
+  .steuerung{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;
+    padding:12px var(--rand);background:#fff;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+  .steuerung .gruppe{display:flex;gap:4px;align-items:center}
+  .steuerung .label{color:var(--muted);margin-right:4px}
+  .steuerung button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer}
+  .steuerung button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .steuerung input[type=range]{width:110px}
+  .warnung{display:none;padding:8px var(--rand);background:#FFF0F0;color:#BD0A0A;font-size:14px}
+  .warnung.an{display:block}
+
+  /* ---------- Seite (Ausschnitt Ankunft) ---------- */
+  .seite{position:relative;min-height:100vh;
+    background:linear-gradient(#fff 0%,#fff 38%,var(--v06) 62%,var(--v18) 88%,var(--v70) 100%)}
+  .kopf{padding:40px var(--rand) 0}
+  .wortmarke{display:inline-block;font-family:"bree",system-ui,sans-serif;color:var(--ink);line-height:1}
+  .wortmarke .name{display:block;font-weight:700;font-size:var(--wm,58px);letter-spacing:-.005em}
+  .wortmarke .claim{display:block;font-weight:300;font-size:calc(var(--wm,58px)*.5);margin-top:.05em;padding-left:var(--achse)}
+  .benennung{margin-top:16px;font-size:24px;line-height:32px}
+  .benennung .datum{font-weight:300}
+
+  .band{height:220px;margin:40px 0 0;position:relative;overflow:hidden;
+    background:radial-gradient(60% 120% at 20% 40%,var(--voll),transparent 70%),
+               radial-gradient(50% 90% at 70% 60%,var(--v70),transparent 70%),var(--v18);filter:blur(18px);transform:scale(1.08)}
+  .band-wrap{overflow:hidden;position:relative}
+  .band-wrap::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,#fff)}
+
+  .zitatblock{padding:120px var(--rand) 240px;position:relative}
+  .farbsatz{font-family:"bree",system-ui,sans-serif;font-weight:300;font-size:var(--fs);line-height:var(--lh);margin:0}
+  .farbsatz .z{display:block;white-space:nowrap;width:max-content}
+  /* Treppe: Zeile 2 = Claim-Achse, Zeile 1 eingerückt, letzte Zeile springt nach der Pause */
+  .treppe .z1{padding-left:calc(var(--achse) + var(--s1))}
+  .treppe .z2{padding-left:var(--achse)}
+  .treppe .z3{padding-left:calc(var(--achse) + var(--s3))}
+  .treppe .z4{padding-left:calc(var(--achse) + var(--s3) + var(--s1))}
+  .farbsatz .z.zu-breit{outline:2px solid #FF6464;outline-offset:4px}
+
+  .zitat{margin:56px 0 0;display:inline-block}
+  .zitat q{font-family:"bree",system-ui,sans-serif;font-weight:300;font-size:calc(var(--fs)*.82);line-height:1.2;quotes:"‹" "›";display:block}
+  .zitat figcaption{text-align:right;color:var(--muted);font-size:20px;line-height:32px;margin-top:8px}
+
+  /* Hilfslinien */
+  .achslinie{display:none;position:absolute;top:0;bottom:0;left:calc(var(--rand) + var(--achse));width:0;border-left:1px dashed #FF6464;z-index:5;pointer-events:none}
+  .kantlinie{display:none;position:absolute;top:0;bottom:0;left:var(--rand);width:0;border-left:1px dashed #659DF2;z-index:5;pointer-events:none}
+  body.linien .achslinie, body.linien .kantlinie{display:block}
+
+  /* ---------- Handy-Vorschau (nur Desktop) ---------- */
+  .handy{padding:64px var(--rand) 120px;border-top:1px solid var(--line);background:#fff}
+  .handy h2{font-size:20px;line-height:32px;font-weight:700;margin:0 0 4px}
+  .handy p{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:24px;max-width:65ch}
+  .handy-rahmen{width:375px;height:760px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}
+  .handy-rahmen iframe{width:375px;height:760px;border:0;display:block}
+  body.embed .steuerung, body.embed .handy{display:none}
+
+  @media (max-width:700px){
+    :root{--rand:24px; --fs:32px; --lh:1.2; --s1:1em; --s3:1.5em}
+    .wortmarke .name{font-size:var(--wm-m,38px)}
+    .wortmarke .claim{font-size:calc(var(--wm-m,38px)*.5)}
+    .kopf{padding-top:24px}
+    .benennung{font-size:19px;line-height:24px}
+    .band{height:160px}
+    .zitatblock{padding:80px var(--rand) 160px}
+    .zitat figcaption{font-size:16px;line-height:24px}
+    .handy{display:none}
+  }
+</style>
+</head>
+<body class="gruen">
+
+<div class="steuerung" role="toolbar" aria-label="Testeinstellungen">
+  <div class="gruppe"><span class="label">Farbe</span>
+    <button data-farbe="gelb">Gelb</button><button data-farbe="blau">Blau</button><button data-farbe="gruen" aria-pressed="true">Grün</button>
+  </div>
+  <div class="gruppe"><span class="label">Farbsatz</span>
+    <button data-satz="treppe" aria-pressed="true">Treppe</button><button data-satz="gerade">Gerade (heute)</button>
+  </div>
+  <div class="gruppe"><span class="label">Handy-Umbruch</span>
+    <button data-umbruch="normal" aria-pressed="true">wie Desktop</button><button data-umbruch="eng">eine Zeile mehr</button>
+  </div>
+  <div class="gruppe"><span class="label">Linien</span>
+    <button data-linien="an" aria-pressed="false">Achse zeigen</button>
+  </div>
+  <div class="gruppe"><span class="label">Handy-Schrift</span>
+    <input type="range" id="fsHandy" min="26" max="40" step="1" value="32"><span id="fsWert">32 px</span>
+  </div>
+</div>
+<div class="warnung" id="schriftWarnung">Bree (Sans) wurde nicht geladen. Die Adobe-Fonts-Einbindung läuft nur auf nicopresti.github.io und localhost. Bitte die Datei ins Repository laden und dort öffnen.</div>
+
+<main class="seite" id="seite">
+  <span class="kantlinie" aria-hidden="true"></span>
+  <span class="achslinie" aria-hidden="true"></span>
+
+  <header class="kopf">
+    <div class="wortmarke" aria-label="Augenblick, im Sehen verweilen">
+      <span class="name"><span id="au">Au</span>genblick</span>
+      <span class="claim">im Sehen verweilen</span>
+    </div>
+    <div class="benennung">Kongress zur kulturellen Relevanz ungegenständlicher Kunst<br><span class="datum">5.–7. März 2027 · Basel</span></div>
+  </header>
+
+  <div class="band-wrap" aria-hidden="true"><div class="band"></div></div>
+
+  <section class="zitatblock">
+    <p class="farbsatz treppe" id="farbsatz"></p>
+    <figure class="zitat">
+      <q id="zitat"></q>
+      <figcaption id="quelle"></figcaption>
+    </figure>
+  </section>
+</main>
+
+<section class="handy">
+  <h2>Handy-Ansicht · 375 px</h2>
+  <p>Dieselbe Seite in Handybreite. Ein rot umrandeter Farbsatz heisst: Die Zeile ist breiter als der Bildschirm, die Treppe trägt an dieser Stelle nicht.</p>
+  <div class="handy-rahmen"><iframe id="handyFrame" title="Handy-Ansicht" loading="lazy"></iframe></div>
+</section>
+
+<script>
+  const TEXTE = {
+    gelb:{ normal:["Im Gelb sammelt sich,","was zu leuchten beginnt."],
+           eng:["Im Gelb","sammelt sich,","was zu leuchten beginnt."],
+           zitat:"In der Farbe und Form liegt mehr als ich bin", quelle:"Emanuela Assenza"},
+    blau:{ normal:["Im Blau rückt alles","in die Ferne, und","dein Blick geht mit."],
+           eng:["Im Blau","rückt alles in die Ferne,","und dein Blick","geht mit."],
+           zitat:"Das Alltagsbewusstsein wird zugunsten eines Bildbewusstseins verlassen.", quelle:""},
+    gruen:{ normal:["Im Grün liegt","ein Anfang,","der sich Zeit lässt."],
+            eng:["Im Grün liegt","ein Anfang,","der sich","Zeit lässt."],
+            zitat:"Man kann ein Bild nicht wollen.", quelle:"Emanuela Assenza"}
+  };
+
+  const params = new URLSearchParams(location.search);
+  const zustand = {
+    farbe: params.get("farbe") || "gruen",
+    satz: params.get("satz") || "treppe",
+    umbruch: params.get("umbruch") || "normal",
+    linien: params.get("linien") === "an",
+    fsHandy: parseInt(params.get("fs") || "32", 10)
+  };
+  const eingebettet = params.get("embed") === "1";
+  if (eingebettet) document.body.classList.add("embed");
+
+  const istHandy = () => window.matchMedia("(max-width:700px)").matches;
+
+  function achseMessen(){
+    const au = document.getElementById("au");
+    document.documentElement.style.setProperty("--achse", au.getBoundingClientRect().width + "px");
+  }
+
+  function setzen(){
+    document.body.classList.remove("gelb","blau","gruen");
+    document.body.classList.add(zustand.farbe);
+    document.body.classList.toggle("linien", zustand.linien);
+
+    const t = TEXTE[zustand.farbe];
+    const zeilen = (istHandy() && zustand.umbruch === "eng") ? t.eng : t.normal;
+    const fs = document.getElementById("farbsatz");
+    fs.className = "farbsatz " + (zustand.satz === "treppe" ? "treppe" : "gerade");
+    fs.innerHTML = zeilen.map((z,i) => `<span class="z z${i+1}">${z}</span>`).join("");
+    document.getElementById("zitat").textContent = t.zitat;
+    const q = document.getElementById("quelle");
+    q.textContent = t.quelle; q.style.display = t.quelle ? "" : "none";
+
+    if (istHandy()) document.documentElement.style.setProperty("--fs", zustand.fsHandy + "px");
+    else document.documentElement.style.removeProperty("--fs");
+
+    document.querySelectorAll("[data-farbe]").forEach(b => b.setAttribute("aria-pressed", b.dataset.farbe === zustand.farbe));
+    document.querySelectorAll("[data-satz]").forEach(b => b.setAttribute("aria-pressed", b.dataset.satz === zustand.satz));
+    document.querySelectorAll("[data-umbruch]").forEach(b => b.setAttribute("aria-pressed", b.dataset.umbruch === zustand.umbruch));
+    document.querySelector("[data-linien]").setAttribute("aria-pressed", zustand.linien);
+    document.getElementById("fsHandy").value = zustand.fsHandy;
+    document.getElementById("fsWert").textContent = zustand.fsHandy + " px";
+
+    achseMessen();
+    requestAnimationFrame(ueberlaufPruefen);
+    handyAktualisieren();
+  }
+
+  function ueberlaufPruefen(){
+    const grenze = document.documentElement.clientWidth;
+    document.querySelectorAll(".farbsatz .z").forEach(z => {
+      const r = z.getBoundingClientRect();
+      z.classList.toggle("zu-breit", r.right > grenze - 8);
+    });
+  }
+
+  let handyTimer;
+  function handyAktualisieren(){
+    if (eingebettet || istHandy()) return;
+    clearTimeout(handyTimer);
+    handyTimer = setTimeout(() => {
+      const p = new URLSearchParams({embed:"1", farbe:zustand.farbe, satz:zustand.satz,
+        umbruch:zustand.umbruch, linien:zustand.linien ? "an" : "aus", fs:zustand.fsHandy});
+      document.getElementById("handyFrame").src = location.pathname + "?" + p.toString();
+    }, 150);
+  }
+
+  document.querySelector(".steuerung").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.farbe) zustand.farbe = b.dataset.farbe;
+    if (b.dataset.satz) zustand.satz = b.dataset.satz;
+    if (b.dataset.umbruch) zustand.umbruch = b.dataset.umbruch;
+    if (b.dataset.linien) zustand.linien = !zustand.linien;
+    setzen();
+  });
+  document.getElementById("fsHandy").addEventListener("input", e => {
+    zustand.fsHandy = parseInt(e.target.value, 10); setzen();
+  });
+  window.addEventListener("resize", () => { achseMessen(); ueberlaufPruefen(); });
+
+  setzen();
+  document.fonts.ready.then(() => {
+    achseMessen(); ueberlaufPruefen();
+    const breeGeladen = [...document.fonts].some(f => f.family.replace(/["']/g,"") === "bree" && f.status === "loaded");
+    if (!eingebettet && !breeGeladen) {
+      document.getElementById("schriftWarnung").classList.add("an");
+    }
+  });
+</script>
+</body>
+</html>
