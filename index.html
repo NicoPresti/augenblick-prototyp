@@ -9,7 +9,7 @@
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
    12.12.: Gelb-Linien wieder volles Gelb #F2B807 (statt Ocker), Home mit klarer Zeile (Maus/Finger), Wortmarke im Übergang versetzt,
-   Galerie im Kartenformat (mittig beschnitten), Über: Sätze nach der Frage untereinander.
+   Über: Sätze nach der Frage untereinander. Ankunftskarten: Werk beim Drehen im Vollformat (mittig beschnitten).
    11.12.: Treppe in allen Titeln/Zitaten (feste Umbrüche, Stufen), Home «Wie malt / dein Sehen?» + «Bild festhalten»,
    Achse = Claim-Anfang (Wortmarke rückt nach links), Mobile-Rand 48, Ankunft-Rand 144, Assenza-Zitat entfällt,
    neue Raum-Hintergründe (Verlauf 60 %, Textur kräftiger, organischer Auslauf).
@@ -907,8 +907,13 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 #leadInfo .info-finger{display:none}
 @media (pointer:coarse){#leadInfo .info-maus{display:none}#leadInfo .info-finger{display:inline}}
 @media (max-width:767px){#leadSatz{--stufe:1.3em}#leadInfo{font-size:16px;line-height:24px}.lead-block{gap:clamp(32px,8vh,96px)}}
-/* 12.12.: Galerie der Räume – alle Werke im Format der Raumkarten (395 : 557), mittig beschnitten. Vorgeschmack, nicht Werkansicht. */
-.r-bilder img{object-fit:cover;object-position:50% 50%}
+/* 12.12.: «Werk beim Drehen» im Vollformat: das Gemälde füllt die ganze Karte, mittig beschnitten (Vorgeschmack auf die Galerie).
+   Name klein unten links auf einem weissen Schild, damit er auf jedem Bild lesbar bleibt. */
+.vorn .werk{padding:0;gap:0;background:var(--wf)}
+.vorn .werk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.vorn .werk figcaption{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.92);
+  font-size:14px;line-height:20px;text-align:left;max-width:calc(100% - 24px)}
+@media (max-width:767px){.vorn .werk figcaption{left:10px;bottom:10px;font-size:13px;line-height:18px;padding:3px 8px}}
 /* 11.12.: TREPPE in Titeln und Zitaten (CD-Grundlagen 11.12.). Jede Zeile eine Stufe; die zweite Zeile steht ganz links (Achse).
    Feste Umbrüche statt Leerzeichen: .st = eine Zeile, .s1–.s3 = Einzug in Stufen. Desktop und Mobile haben eigene Umbrüche
    (.tr-d / .tr-m), die jeweils andere Fassung ist ausgeblendet und wird darum nicht vorgelesen. */
@@ -2009,7 +2014,7 @@ function zeigeRaum(name, ausVerlauf){
   $('rWeiter').innerHTML = `<li><a class="wk" href="#programm" data-ziel="programm" style="--lc:#8C9184"><span class="wl-t">Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`
     + Object.keys(RAEUME).filter(n => n !== name).map(n => `<li><a class="wk" href="#" data-ziel="raum" data-raum="${n}" style="--lc:${RAUMLINIE[n]}"><span class="wl-t">${RAEUME[n].rubrik}</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`).join('');
   $('rBilder').innerHTML = R.galerie.map(([datei, wer, w, h]) =>
-    `<figure style="--r:${(395/557).toFixed(4)}"><img src="bild/${datei}" alt="Werk von ${wer}" draggable="false" width="${w}" height="${h}" decoding="async"><figcaption>${wer}</figcaption></figure>`).join('');
+    `<figure style="--r:${(w/h).toFixed(4)}"><img src="bild/${datei}" alt="Werk von ${wer}" draggable="false" width="${w}" height="${h}" decoding="async"><figcaption>${wer}</figcaption></figure>`).join('');
   $('rBilder').scrollLeft = 0;
   requestAnimationFrame(() => galPlatz(true));
   raumSeite.querySelectorAll('.r-karten .karte').forEach(k => { k.hidden = k.querySelector('[data-raum]').dataset.raum === name; if (k._setze) k._setze(false); });   // 27.11.: Karten statt Raum-Felder
