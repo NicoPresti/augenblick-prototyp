@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
+   12.12. (6): «Augenblick» und Claim erscheinen zusammen. Desktop: in der Treppe. Mobile: beide linksbündig untereinander, beim Gleiten
+   rückt der Claim in die Treppe. Fliegende Bilder = echte Wortmarke (gleiche Fläche 1881.65 × 336.57), je nur «Augenblick» bzw. nur Claim;
+   am Ende deckungsgleich. Die echte Wortmarke der Ankunft bleibt verborgen, bis die Ankunft ganz da ist, dann Tausch in einem Bild.
    12.12. (5): Keine Überlappung beim Landen – Mobile ohne fliegenden Claim (er kommt mit der Wortmarke der Ankunft, wenn «Augenblick» landet);
    beim Landen werden die fliegenden Kopien von Transform auf ihre echte Grösse gesetzt, damit der Tausch gegen die echte Wortmarke
    nicht sichtbar ist (verkleinerte Bilder wurden v. a. in Safari anders gerendert → Laufweite sprang).
@@ -110,6 +113,7 @@ html.lock,html.lock body{overflow:hidden}
 #veil{position:fixed;inset:0;z-index:11;background:var(--white);opacity:0;pointer-events:none}
 #fly,#wordCv,#flySub{position:fixed;left:0;top:0;display:block;height:auto;pointer-events:none;opacity:0;transform-origin:0 0}
 #fly{z-index:15}#wordCv,#flySub{z-index:16}
+#fly,#flySub{z-index:95}   /* 12.12. (6): über der Ankunft, die mit weissem Grund einblendet – sonst Überblendung zweier Fassungen der Wortmarke */
 #fly.on{opacity:1}
 /* Home: Schnellzugang oben rechts, Service unten links, Datum/Ort unten rechts (Wireframe 0000, 21.11.).
    Liegt über der Malfläche (gleiche Ebene, später im Dokument), unter dem Weiss beim Festhalten. Schrift Ink, ohne Farbe. */
@@ -2503,35 +2507,33 @@ function paintWord(r){
 }
 const flySub = $('flySub');
 let subFrom = null, satzS = 1;
+/* 12.12. (6): Fliegende Bilder aus der echten Wortmarke – gleiche Fläche wie #wmImg, einmal nur «Augenblick», einmal nur der Claim.
+   Zusammen ergeben sie am Ende genau die Wortmarke der Ankunft (kein sichtbarer Tausch). */
+const WM_SVG = paths => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${WM_W} ${WM_H}'><g fill='#1d1d1b'>`
+  + paths.map(d => `<path d='${d}'/>`).join('') + '</g></svg>');
+fly.src = WM_SVG(WM.word); flySub.src = WM_SVG(WM.sub);
+const MOB_ABSTAND = 70;   // Mobile: Claim so weit unter «Augenblick», dass er das «g» nicht berührt (Wortmarken-Einheiten)
+let flyStart = null;
 function showMark(){
   const vw = innerWidth, vh = innerHeight, mob = isMobile();
-  // 12.12. (4): Desktop – Gruppe (Treppe) zentriert. Mobile – nur «Augenblick», darum grösser; der Claim kommt erst oben links dazu.
-  const s = mob ? Math.min(vw*0.86/WB.w, vh*0.3/WB.h)
-                : Math.min(Math.min(vw*0.66, 1000)/1440, vw*0.9/WM_W);
-  const w = (mob ? WB.w : WM_W)*s, h = (mob ? WB.h : WM_H)*s;
-  const x0 = (vw-w)/2, y0 = (vh-h)/2; satzS = s;
-  flyFrom = { x:x0, y:y0, w:WB.w*s, h:WB.h*s };
-  const t = $('wmImg').getBoundingClientRect(), kt = t.width/WM_W, k = kt/s;   // Ziel: Treppe auf der Ankunft
-  const subZiel = { x:t.left + SB.x*kt, y:t.top + SB.y*kt, w:SB.w*kt };
-  subFrom = mob ? subZiel : { x:x0 + SB.x*s, y:y0 + SB.y*s, w:SB.w*s };      // Desktop: gleich am richtigen Platz in der Treppe
+  // Desktop: ganze Treppe zentriert. Mobile: «Augenblick» und Claim linksbündig untereinander, zentriert.
+  const gw = mob ? SB.w : WM_W, gh = mob ? WM_H + MOB_ABSTAND : WM_H;
+  const s = mob ? Math.min(vw*0.86/gw, vh*0.3/gh) : Math.min(Math.min(vw*0.66, 1000)/1440, vw*0.9/WM_W);
+  const x0 = (vw - gw*s)/2, y0 = (vh - gh*s)/2; satzS = s;
+  flyFrom = { x:x0, y:y0, w:WB.w*s, h:WB.h*s };                                       // Bild in den Buchstaben
+  flyStart = { x:x0, y:y0, w:WM_W*s };
+  subFrom = mob ? { x:x0 - SB.x*s, y:y0 + MOB_ABSTAND*s, w:WM_W*s } : { x:x0, y:y0, w:WM_W*s };
   paintWord(flyFrom);
   for (const el of [fly, wordCv, flySub]){ el.hidden = false; el.style.transition = 'none'; el.style.transform = 'none'; el.getAnimations().forEach(a => a.cancel()); }
-  place(fly, flyFrom); place(wordCv, flyFrom); place(flySub, subFrom);
-  /* Das Gemalte in den Buchstaben bleibt sichtbar (es liegt genau dort, wo es gemalt wurde) – ringsum wird es langsam weiss. */
+  place(fly, flyStart); place(wordCv, flyFrom); place(flySub, subFrom);
+  $('wmImg').style.visibility = 'hidden';   // echte Wortmarke erst, wenn die Ankunft ganz da ist
+  /* Das Gemalte in den Buchstaben bleibt sichtbar, ringsum wird es langsam weiss; der Claim erscheint gleichzeitig. */
   fly.classList.remove('on'); veil.style.transition = 'none'; veil.style.opacity = 0; wordCv.style.opacity = 1; flySub.style.opacity = 0;
   void wordCv.offsetWidth;
-  const d = reduced.matches ? 0 : CFG.markIn;
+  const d = reduced.matches ? 0 : CFG.markIn, ease = 'cubic-bezier(.45,0,.35,1)';
   const hold = reduced.matches ? 1.2 : (debugBox.hidden ? CFG.markHold : CFG.markHoldDebug);
-  const zd = reduced.matches ? 0 : CFG.zoomDur;
-  veil.style.transition = `opacity ${d}s cubic-bezier(.45,0,.35,1)`; veil.style.opacity = 1;
-  if (mob){
-    // 12.12. (5): Mobile – kein fliegender Claim. Er erscheint mit der Wortmarke der Ankunft, wenn «Augenblick» oben links landet.
-    flySub.hidden = true;
-  } else {
-    flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.9}s ease ${d*0.85}s`; flySub.style.opacity = 1;
-    flySub.animate([{ transform:'translate(0px,0px) scale(1)' }, { transform:`translate(${subZiel.x - subFrom.x}px,${subZiel.y - subFrom.y}px) scale(${k})` }],
-      { delay:hold*1000, duration:Math.max(1, zd*1000), easing:CFG.zoomEase, fill:'both' }).persist();   // gleitet mit «Augenblick» nach oben links
-  }
+  veil.style.transition = `opacity ${d}s ${ease}`; flySub.style.transition = `opacity ${d}s ${ease}`;
+  veil.style.opacity = 1; flySub.style.opacity = 1;
   later(startZoom, hold);
 }
 /* Zoom: reine Vergrösserung um einen festen Punkt (kein Schwenk), gleichzeitig gleitet die Wortmarke nach oben links */
@@ -2550,18 +2552,21 @@ function startZoom(){
   veil.style.transition = `opacity ${dur*0.55}s ease`; veil.style.opacity = 0;
   const t = $('wmImg').getBoundingClientRect(), kt = t.width/WM_W, k = kt/satzS;   // Ziel: Treppe auf der Ankunft
   const move = `translate(${t.left-flyFrom.x}px, ${t.top-flyFrom.y}px) scale(${k})`;
+  const moveFly = `translate(${t.left-flyStart.x}px, ${t.top-flyStart.y}px) scale(${k})`, moveSub = `translate(${t.left-subFrom.x}px, ${t.top-subFrom.y}px) scale(${k})`;
     fly.style.transition = `transform ${dur}s ${CFG.zoomEase}, opacity ${dur*0.6}s ease ${dur*0.15}s`;
   wordCv.style.transition = `transform ${dur}s ${CFG.zoomEase}, opacity ${dur*0.6}s ease ${dur*0.15}s`;
-  fly.style.transform = move; wordCv.style.transform = move;
+  flySub.style.transition = `transform ${dur}s ${CFG.zoomEase}`;
+  fly.style.transform = moveFly; wordCv.style.transform = move; flySub.style.transform = moveSub;   // 12.12. (6): alle drei landen deckungsgleich
   fly.classList.add('on'); wordCv.style.opacity = 0;
-  later(() => { landen(t, kt); reveal(); }, dur);
+  later(() => { landen(t); reveal(); }, dur);
 }
 /* 12.12. (5): Beim Landen die fliegenden Kopien ohne Transform in ihrer echten Grösse setzen – so sehen sie genau aus wie die Wortmarke
    der Ankunft, die gleich darüber einblendet (kein Sprung in Laufweite oder Strichstärke). */
-function landen(t, kt){
-  fly.style.transition = 'none'; fly.style.transform = 'none'; place(fly, { x:t.left, y:t.top, w:WB.w*kt });
-  if (!flySub.hidden){ flySub.getAnimations().forEach(a => a.cancel()); flySub.style.transition = 'none'; flySub.style.transform = 'none';
-    place(flySub, { x:t.left + SB.x*kt, y:t.top + SB.y*kt, w:SB.w*kt }); }
+function landen(t){
+  // gleiche Lage wie #wmImg, auch dieselbe Verschiebung per transform (Achse), damit die Pixel genau gleich gerendert werden
+  const wi = $('wmImg'), tr = getComputedStyle(wi).transform, m = new DOMMatrix(tr === 'none' ? undefined : tr);
+  for (const el of [fly, flySub]){ el.style.transition = 'none'; el.style.transform = tr === 'none' ? 'none' : tr;
+    place(el, { x:t.left - m.e, y:t.top - m.f, w:t.width }); }
 }
 /* Ankunft blendet über dem gezoomten Bild ein; das Bild-Band liegt genau an derselben Stelle */
 function reveal(){
@@ -2572,7 +2577,7 @@ function reveal(){
   later(() => { ankunft.classList.remove('spaet'); kreisLage(); raeumePlatz(); kreisLesen(); }, reduced.matches ? 0 : CFG.revealDur);
   if (document.fonts) document.fonts.ready.then(() => { if (phase === 'ankunft') kreisLage(); });
   later(() => {
-    home.hidden = true; fly.hidden = true; fly.classList.remove('on'); wordCv.hidden = true; flySub.hidden = true;
+    home.hidden = true; $('wmImg').style.visibility = ''; fly.hidden = true; fly.classList.remove('on'); wordCv.hidden = true; flySub.hidden = true;   // Tausch in einem Bild
     document.documentElement.classList.remove('lock');
     ankunft.focus({ preventScroll:true });
   }, reduced.matches ? 0.05 : CFG.revealDur + 0.05);
@@ -2586,7 +2591,7 @@ function restart(ausVerlauf){
   ankunft.hidden = true; ankunft.classList.remove('pre'); programm.hidden = true; ueber.hidden = true; raumSeite.hidden = true; $('raumTor').hidden = true;
   document.querySelectorAll('#raum .rf.dreht').forEach(b => b._drehen(false)); filtere('Alle');
   stage.style.transition = 'none'; stage.style.transform = ''; stage.style.transformOrigin = '';
-  fly.hidden = true; fly.classList.remove('on'); fly.style.transform = 'none'; wordCv.hidden = true; flySub.hidden = true; flySub.style.transform = 'none'; flySub.getAnimations().forEach(a => a.cancel()); veil.style.transition = 'none'; veil.style.opacity = 0;
+  fly.hidden = true; fly.classList.remove('on'); fly.style.transform = 'none'; wordCv.hidden = true; flySub.hidden = true; flySub.style.transform = 'none'; flySub.getAnimations().forEach(a => a.cancel()); $('wmImg').style.visibility = ''; veil.style.transition = 'none'; veil.style.opacity = 0;
   spot = null; liveSpot = null; seen = null; picture = null;
   document.querySelectorAll('.karte.offen').forEach(k => k._setze(false)); phase = 'paint'; drawFrame(null);
   kreisSpur.classList.remove('mitkommen'); kreisVerstecken(); ankunft.classList.remove('spaet'); hinweis.classList.remove('zeigen'); homeChrome.classList.remove('weiter-da'); hinweis._drehen(false); hinweis.style.removeProperty('--lc'); if (bildFenster.open) bildFenster.close(); document.querySelectorAll('.menue').forEach(menueZu);
