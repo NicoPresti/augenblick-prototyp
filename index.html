@@ -7,7 +7,9 @@
 <!-- Adobe-Fonts-Web-Projekt «Augenblick – GitHub Pages» (Domains: nicopresti.github.io, localhost, 127.0.0.1) -->
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
-/* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 11.12.2026
+/* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
+   12.12.: Gelb-Linien wieder volles Gelb #F2B807 (statt Ocker), Home mit klarer Zeile (Maus/Finger), Wortmarke im Übergang versetzt,
+   Galerie im Kartenformat (mittig beschnitten), Über: Sätze nach der Frage untereinander.
    11.12.: Treppe in allen Titeln/Zitaten (feste Umbrüche, Stufen), Home «Wie malt / dein Sehen?» + «Bild festhalten»,
    Achse = Claim-Anfang (Wortmarke rückt nach links), Mobile-Rand 48, Ankunft-Rand 144, Assenza-Zitat entfällt,
    neue Raum-Hintergründe (Verlauf 60 %, Textur kräftiger, organischer Auslauf).
@@ -690,7 +692,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .rf-alle.aktiv .rf-vorn{border-color:var(--ink)}
 .p-filter .rf:not(.aktiv):hover .rf-vorn{border-color:#b9beb2}
 /* 27.11.: Filter der Räume mit Randlinie in der vollen Raumfarbe, 2 px (Gelb ist auf Weiss sonst kaum zu sehen) */
-.p-filter .rf[data-raum="Schauraum"]{--lc:#B58600}.p-filter .rf[data-raum="Denkraum"]{--lc:#0762D9}.p-filter .rf[data-raum="Werkraum"]{--lc:#48A605}
+.p-filter .rf[data-raum="Schauraum"]{--lc:#F2B807}.p-filter .rf[data-raum="Denkraum"]{--lc:#0762D9}.p-filter .rf[data-raum="Werkraum"]{--lc:#48A605}
 .p-filter .rf[data-raum]:not(.rf-alle) .rf-vorn,.p-filter .rf[data-raum]:not(.rf-alle):hover .rf-vorn{border:2px solid var(--lc,var(--linie))}
 .pz-mehr .pfeil-link{align-self:flex-start;font-size:18px;line-height:28px}
 /* 4.12. (2): Filter ohne Drehung – aktiv = Fläche in der hellen Raumfarbe (35 %) */
@@ -772,7 +774,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .u-zug b{font-weight:700;font-size:18px;line-height:28px}
 .u-zug a>span{font-size:18px;line-height:28px;text-wrap:pretty}
 /* Ankunft (5.12., Runde 2): statt Rahmen um die Karte ist «Mehr zum …» ein Knopf mit Linie in der Raumfarbe */
-.karte.gelb{--lc:#B58600}.karte.blau{--lc:#0762D9}.karte.gruen{--lc:#48A605}
+.karte.gelb{--lc:#F2B807}.karte.blau{--lc:#0762D9}.karte.gruen{--lc:#48A605}
 /* 5.12. Test «Werk beim Drehen»: dreht eine Karte zurück auf die Vorderseite, zeigt sie statt der Textur ein Werk aus der Galerie
    des Raums – ganz, nicht beschnitten, auf der Raumfarbe 70 % wie ein Passepartout, Name darunter. Ruhezustand bleibt die Textur. */
 .karte.gelb{--wf:#F6CD51}.karte.blau{--wf:#5191E4}.karte.gruen{--wf:#7FC150}
@@ -834,7 +836,7 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .p-filter .rf-alle.aktiv .rf-vorn{background:#EAEBE7}   /* 5.12. (5): «Alle» aktiv wie die Räume: Linie bleibt, Fläche hell (Grau 35 %) */
 .cta .weiter-liste{margin:0}
 
-/* 5.12. (5): Linien mit genug Kontrast (3:1 auf Weiss): Gelb-Linie Ocker #B58600, Grau-Linie #8C9184. Flächen, Kreise, Punkte unverändert. */
+/* 5.12. (5): Linien mit genug Kontrast (3:1 auf Weiss): Gelb-Linie Ocker #B58600 (12.12.: wieder volles Gelb #F2B807, Entscheid Nicolas), Grau-Linie #8C9184. Flächen, Kreise, Punkte unverändert. */
 /* Spitze «>» beim Darüberfahren: nur seitlich verschieben (left statt transform – Safari rechnete die SVG während der Bewegung neu, sie sprang und wuchs) */
 .pfeil{position:relative;left:0;transform:none!important;transition:left .2s ease}
 .anm-knopf:hover .pfeil,.anm-knopf:focus-visible .pfeil,.weiter-liste a:hover .pfeil,.weiter-liste a:focus-visible .pfeil,.pfeil-link:hover .pfeil,.pfeil-link:focus-visible .pfeil,
@@ -894,6 +896,19 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 #debug canvas{width:100%;height:auto;display:block;border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){#leadTop{animation:none;opacity:1;transition:none}#ankunft{transition:none}}
 
+
+/* 12.12.: Home wie Figma (Frame 797:2549 / Mobile Start 937:2559): Frage als Treppe mit grosser Stufe (die erste Zeile ragt rechts
+   über die zweite hinaus, sonst wirkt sie falsch zentriert), darunter linksbündig die klare Zeile (Bree Serif Light 18, Mobile 16/24).
+   Maus oder Finger: die passende Zeile je nach Eingabe. */
+#leadSatz{--stufe:1.3em}
+.lead-block{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(40px,12vh,170px)}
+#leadInfo{margin:0;font-weight:300;font-size:18px;line-height:28px;color:var(--ink);text-align:left;
+  text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px #fff}
+#leadInfo .info-finger{display:none}
+@media (pointer:coarse){#leadInfo .info-maus{display:none}#leadInfo .info-finger{display:inline}}
+@media (max-width:767px){#leadSatz{--stufe:1.3em}#leadInfo{font-size:16px;line-height:24px}.lead-block{gap:clamp(32px,8vh,96px)}}
+/* 12.12.: Galerie der Räume – alle Werke im Format der Raumkarten (395 : 557), mittig beschnitten. Vorgeschmack, nicht Werkansicht. */
+.r-bilder img{object-fit:cover;object-position:50% 50%}
 /* 11.12.: TREPPE in Titeln und Zitaten (CD-Grundlagen 11.12.). Jede Zeile eine Stufe; die zweite Zeile steht ganz links (Achse).
    Feste Umbrüche statt Leerzeichen: .st = eine Zeile, .s1–.s3 = Einzug in Stufen. Desktop und Mobile haben eigene Umbrüche
    (.tr-d / .tr-m), die jeweils andere Fassung ist ausgeblendet und wird darum nicht vorgelesen. */
@@ -934,11 +949,12 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
 </style>
 </head>
 <body>
-<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Wie malt dein Sehen? Klicke oder tippe, um zu beginnen. Danach erscheinen Farbformen, wo du die Maus oder den Finger bewegst. Ein ruhiger Klick oder Eingabe hält das Bild fest.">
+<main id="home" tabindex="0" aria-label="Augenblick – im Sehen verweilen. Wie malt dein Sehen? Beweg die Maus oder den Finger über die Fläche. Klicke oder tippe, um zu beginnen. Danach erscheinen Farbformen, wo du die Maus oder den Finger bewegst. Ein ruhiger Klick oder Eingabe hält das Bild fest.">
   <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="frame" aria-hidden="true" hidden></canvas></div>
   <p id="rest" aria-live="polite"></p>
   <div id="leadTop" aria-hidden="true">
-    <p id="leadSatz"><span class="st s1">Wie malt</span><span class="st s0">dein Sehen?</span></p>
+    <div class="lead-block"><p id="leadSatz"><span class="st s2">Wie malt</span><span class="st s0">dein Sehen?</span></p>
+    <p id="leadInfo"><span class="info-maus">Beweg die Maus über die Fläche.</span><span class="info-finger">Fahr mit dem Finger über die Fläche.</span></p></div>
   </div>
 </main>
 <div id="homeChrome">
@@ -1073,7 +1089,7 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
       </nav>
       <div id="pTage"></div>
     </div>
-    <div class="schluss"><ul class="weiter-liste"><li><a class="wk" href="#ueber" data-ziel="ueber" style="--lc:#8C9184"><span class="wl-t">Über den Kongress</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#B58600"><span class="wl-t">Schauraum · Verweilen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Denkraum" style="--lc:#0762D9"><span class="wl-t">Denkraum · Ergründen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Werkraum" style="--lc:#48A605"><span class="wl-t">Werkraum · Gestalten</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li></ul></div>
+    <div class="schluss"><ul class="weiter-liste"><li><a class="wk" href="#ueber" data-ziel="ueber" style="--lc:#8C9184"><span class="wl-t">Über den Kongress</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#F2B807"><span class="wl-t">Schauraum · Verweilen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Denkraum" style="--lc:#0762D9"><span class="wl-t">Denkraum · Ergründen</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li><li><a class="wk" href="#" data-ziel="raum" data-raum="Werkraum" style="--lc:#48A605"><span class="wl-t">Werkraum · Gestalten</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li></ul></div>
     <footer class="fuss">
       <nav aria-label="Service"><a href="#" data-soon>Impressum</a><a href="#" data-soon>Datenschutz</a></nav>
       <div class="f-rechts"><a href="#" data-soon>Instagram</a></div>
@@ -1130,7 +1146,7 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
       </div>
       <div class="u-moment">
         <p class="d3s"><span class="tr-d"><span class="st s2">Haben wir</span><span class="st s0">dieses Sehen verloren,</span><span class="st s1">oder nur verlernt,</span><span class="st s2">ihm Zeit zu geben?</span></span><span class="tr-m"><span class="st s2">Haben wir</span><span class="st s0">dieses Sehen</span><span class="st s1">verloren,</span><span class="st s2">oder nur</span><span class="st s3">verlernt,</span><span class="st s2">ihm Zeit</span><span class="st s3">zu geben?</span></span></p>
-        <p class="u-einl">Der Kongress geht von Zweitem aus. Was verlernt ist, lässt sich üben.</p>
+        <p class="u-einl">Der Kongress geht von Zweitem aus.<br>Was verlernt ist, lässt sich üben.</p>
       </div>
     </section>
     <section class="u-ab" aria-labelledby="uT4">
@@ -1138,7 +1154,7 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
       <h2 id="uT4">Drei Tage, um das Sehen zu üben.</h2>
       <div class="u-text"><p>Du lernst, dein Urteil zu verlangsamen, und erlebst, wie sich dein Sehen dabei verändert. Dafür gibt es drei Zugänge, die du frei verbinden kannst:</p></div>
       <ul class="u-zug">
-        <li><a href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#B58600"><b>Schauraum · verweilen</b><span>Bleib bei einem Werk, bis es sich verändert. Ausstellung und künstlerische Arbeiten.</span></a></li>
+        <li><a href="#" data-ziel="raum" data-raum="Schauraum" style="--lc:#F2B807"><b>Schauraum · verweilen</b><span>Bleib bei einem Werk, bis es sich verändert. Ausstellung und künstlerische Arbeiten.</span></a></li>
         <li><a href="#" data-ziel="raum" data-raum="Denkraum" style="--lc:#0762D9"><b>Denkraum · ergründen</b><span>Lerne die Elemente kennen, die ein Bild tragen: Punkt, Linie, Fläche, Farbe. Vorträge und Gespräche.</span></a></li>
         <li><a href="#" data-ziel="raum" data-raum="Werkraum" style="--lc:#48A605"><b>Werkraum · gestalten</b><span>Trag selbst Farbe auf und schau, was entsteht. Workshops, ohne Vorkenntnisse.</span></a></li>
       </ul>
@@ -1300,7 +1316,7 @@ const WM_W = 1881.65, WM_H = 336.57;
    «im Sehen verweilen» nach rechts in die Treppe. Gleiche Buchstabengrösse, nur die Zeile liegt anders. */
 const WB = { w:1205, h:245 };                              // «Augenblick» (Treppe-Koordinaten)
 const SB = { x:441.66, y:208.67, w:1440, h:128 };          // «im Sehen verweilen» in der Treppe
-const STAPEL = { w:1440, wx:117.5, sy:250, h:378 };   // 4.12. (3): im Übergang zentriert untereinander («Augenblick» über «im Sehen verweilen», beide mittig)
+const STAPEL = { w:1705, wx:0, sx:265, sy:250, h:378 };   // 12.12.: im Übergang schon versetzt (Treppe angedeutet, «im Sehen verweilen» 60 % des Endversatzes nach rechts), nicht mehr zentriert untereinander
 const WM = {"word": ["M942.59,12.08c0-7.88-4.29-12.08-13.73-12.08-14.59,0-26.89,14.44-28.61,38.34,28.89-2.1,42.34-13.13,42.34-26.26Z", "M102.5,11.65l57.5,166.25h-45.25l-11.5-35.5h-49.75l-11.5,35.5H0L54.5,11.65h48ZM78.75,51.65h-1.25l-16.75,59.25h35.25l-17.25-59.25Z", "M167.5,135.9V50.15h41.75v80.25c0,11.5,1.5,19.25,12.25,19.25,8.5,0,15-8.25,15-17V50.15h41.75v103.5l2.75,24.25h-35.25l-2-12.25h-1c-7.75,10.5-19.5,15.5-32.75,15.5-28.5,0-42.5-15-42.5-45.25Z", "M549.49,50.15h34.5l2.5,13.5c8-10.75,19.75-17.5,36.5-17.5,24.5,0,40,13.75,40,44.25v87.5h-41.75v-80.25c0-11.75-1.5-19.5-11.5-19.5s-16,8-16,18.5v81.25h-41.5v-102.25l-2.75-25.5Z", "M684.49,171.4V4.15h41.75v49c5.75-4,14.5-7,25.5-7,29.75,0,48.75,20.25,48.75,62.25,0,48.75-22.75,73.5-63.5,73.5-18.75,0-41.25-4.75-52.5-10.5ZM759.24,113.65c0-20-3.25-38-19.75-38-7.25,0-13.25,4.75-13.25,12v62.75c3.75,1.5,8.5,2.5,12.75,2.5,15,0,20.25-14.5,20.25-39.25Z", "M817.49,132.65V4.15h41.75v128.5c0,11.25,3,16.5,11,16.5,3.75,0,8.75-1.5,14.5-4l9,27.5c-9,6.5-23.75,9.25-35,9.25-38.75,0-41.25-25.25-41.25-49.25Z", "M958.48,115.4c0-49.5,31.75-69.25,61.75-69.25,18,0,36.25,5.75,49,26l-25.5,21.5c-6-8.25-12.5-14.5-21.75-14.5-13.75,0-21.75,12-21.75,34.5s8.5,35.75,25.25,35.75c8.75,0,16-3,26.25-10.25l14.75,28.25c-11.5,8.75-27.25,14.5-47,14.5-37.5,0-61-23-61-66.5Z", "M1121.73,4.15v69.25h1c8.25-15.75,21.25-27.25,43-27.25,20.5,0,34.25,11,34.25,32.25s-10.5,35.25-26.5,45l31,54.5h-48l-22.75-43.75c-2.25.5-9,1-12,1v42.75h-42V4.15h42ZM1158.48,88.65c0-7.5-3.75-11.5-12-11.5-12.75,0-23.5,13.75-25,36.5,25.25-2,37-12.5,37-25Z", "M525.74,140.15c-7.75,5.25-18.75,10.75-30.75,10.75-15.25,0-23-9.5-24.75-20.25,26.5-1.5,65.5-9.25,65.5-45.25,0-26.5-17.5-39.25-43.75-39.25-41.35,0-63.05,33.14-64.19,68.32-4.79,1.63-9.76,3.47-14.8,5.52V55.4c-14.5-6-36.25-9.25-51.25-9.25-38.5,0-65.75,22.5-65.75,65.5,0,32.75,18.5,50,39,53-16.5,12-26.75,26.5-26.75,44.5,0,21.25,15,35,45,35,36,0,55-21.75,58.5-58,.75-6.25,1.25-22.25,1.25-28.5v-10.14c5.87-2.23,11.83-4.39,17.52-6.35,6.45,24.83,24.58,40.74,58.47,40.74,27.75,0,46.75-13,48-14.25l-11.25-27.5ZM361.25,75.65c3.75,0,7,.5,10,1.5v49.5c0,11.75-7,17.5-15.5,17.5-16,0-18-17-18-33.25,0-20.25,8-35,23.5-35.25ZM372,187.9c0,17-3.5,26.5-15.5,26.5-7.5,0-12.25-3.75-12.25-12.75,0-15.5,12.75-27.75,27.75-36.25v22.5ZM489.49,75.4c6.25,0,10.25,4,10.25,10.25,0,12.25-17.75,18-31.25,18.75.75-17.25,8.5-29,21-29Z", "M900.75,177.98h42V47.5c-7,6.6-20.31,12.48-41.74,17.53"], "sub": ["M441.66,218.77c0-5.23,3.97-9.38,9.38-9.38s9.38,3.97,9.38,9.38-4.15,9.56-9.56,9.56-9.2-3.97-9.2-9.56ZM458.07,244.38v89.66h-14.25v-89.66h14.25Z", "M483.51,244.38h11.91l1.8,12.81c6.31-9.92,16.42-15.33,27.42-15.33,12.09,0,20.93,4.87,25.8,16.6,5.77-11,16.6-16.6,27.96-16.6,18.58,0,28.86,11.18,28.86,31.75v60.43h-14.07v-56.65c0-12.81-2.71-24.35-18.4-24.35-12.45,0-21.65,10.46-21.65,21.47v59.53h-14.07v-56.47c0-11.55-1.62-24.54-18.4-24.54-12.81,0-21.65,11.01-21.65,22.37v58.63h-14.07v-76.13l-1.44-13.53Z", "M666.62,325.2l5.95-11.73c5.59,3.79,18.4,10.1,32.65,10.1,12.09,0,25.08-3.61,25.08-22.01,0-14.43-12.81-18.58-26.88-23.09-16.24-5.05-34.28-11.19-34.28-33.38,0-20.02,15.52-33.19,38.07-33.19,16.24,0,30.49,7.58,38.97,16.06l-7.94,9.74c-9.38-8.12-19.84-13.35-31.03-13.35-10.28,0-23.09,4.33-23.09,19.3s12.09,18.22,27.6,23.09c16.6,5.23,33.55,11.73,33.55,34.46s-14.97,35-40.41,35c-17.32,0-33.37-7.04-38.25-11.01Z", "M762.06,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.84-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM816.9,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M864.89,208.67v46.72c6.86-9.56,17.5-13.53,27.6-13.53,18.76,0,28.68,10.46,28.68,31.03v61.16h-14.07v-57.37c0-12.63-2.71-23.63-18.4-23.63-13.17,0-23.81,11.37-23.81,22.19v58.81h-14.07v-125.38h14.07Z", "M942.82,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.84-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM997.67,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1030.5,244.38h12.27l1.62,12.99c6.85-10.1,17.32-15.51,29.04-15.51,18.58,0,28.68,10.46,28.68,31.03v61.16h-14.07v-56.83c0-13.35-2.89-24.17-18.04-24.17-13.89,0-24.35,11.37-24.35,22.19v58.81h-14.07v-76.13l-1.08-13.53Z", "M1166.71,305.18v-60.8h14.07v55.74c0,13.17.72,25.08,16.6,25.08,19.3,0,25.62-20.93,25.62-40.59,0-16.42-3.25-29.22-6.13-40.23h14.07c3.25,11.01,5.95,24.17,5.95,38.25,0,31.93-13.35,53.94-41.31,53.94-19.12,0-28.86-9.2-28.86-31.39Z", "M1255.11,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1309.95,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1342.78,244.38h12.27l1.62,13.53c3.43-9.2,12.27-16.06,22.55-16.06,5.77,0,11,1.44,14.25,3.43l-3.61,11.91c-3.43-1.98-7.94-3.43-12.45-3.43-11.55,0-18.76,10.46-19.3,22.55v57.73h-14.07v-77.39l-1.26-12.27Z", "M1407.37,306.26v-61.88h14.07v54.66c0,13.35.36,26.34,16.42,26.34,12.63,0,22.19-10.82,22.19-22.19v-58.81h14.07v55.56c0,12.99.9,25.44,16.06,25.44,20.93,0,23.63-26.16,23.63-42.57,0-14.97-3.61-27.24-6.68-38.43h13.89c3.25,11.01,6.49,23.45,6.49,37.7,0,32.29-11.55,54.48-37.7,54.48-13.71,0-21.11-7.04-23.99-17.32-8.12,12.99-18.58,17.32-30.13,17.32-18.22,0-28.32-9.56-28.32-30.31Z", "M1545.56,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1600.4,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1631.97,218.77c0-5.23,3.97-9.38,9.38-9.38s9.38,3.97,9.38,9.38-4.15,9.56-9.56,9.56-9.2-3.97-9.2-9.56ZM1648.39,244.38v89.66h-14.25v-89.66h14.25Z", "M1674.91,307.53v-98.86h14.25v98.14c0,13.89,2.52,18.58,11.36,18.58,4.15,0,8.48-1.44,11.91-3.07l3.25,9.92c-3.79,2.52-11,4.33-18.4,4.33-21.11,0-22.37-13.89-22.37-29.04Z", "M1722.36,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1777.2,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1810.03,244.38h12.27l1.62,12.99c6.86-10.1,17.32-15.51,29.04-15.51,18.58,0,28.68,10.46,28.68,31.03v61.16h-14.07v-56.83c0-13.35-2.89-24.17-18.04-24.17-13.89,0-24.35,11.37-24.35,22.19v58.81h-14.07v-76.13l-1.08-13.53Z"]};
 </script>
 <script>
@@ -1900,7 +1916,7 @@ const programm = $('programm');
 const ueber = $('ueber');   /* 1.12.: Seite 5000 Über den Kongress */
 const GRAU = '#B9BEB2';   // 4.12. (2): neutral, gemeinsam (Foyer, Programm, Über den Kongress)
 const RAUMFARBE = { Schauraum:'#F6CD51', Denkraum:'#5191E4', Werkraum:'#7FC150' };
-const RAUMLINIE = { Schauraum:'#B58600', Denkraum:'#0762D9', Werkraum:'#48A605' };   // 5.12.: volle Farbe für Randlinien (wie die Filter)   // 70-%-Farben wie die Kreise der Ankunft
+const RAUMLINIE = { Schauraum:'#F2B807', Denkraum:'#0762D9', Werkraum:'#48A605' };   // 5.12.: volle Farbe für Randlinien (wie die Filter)   // 70-%-Farben wie die Kreise der Ankunft
 const PROGRAMM = [
   ['Freitag, 5. März 2027', [['09:30','Foyer','Ankommen'],['10:30','Denkraum','Eröffnungsvortrag: Innere Notwendigkeit heute'],['14:00','Schauraum','Langsames Sehen I'],['16:00','Werkraum','Workshop: Farbe hören'],['19:00','Foyer','Apéro']]],
   ['Samstag, 6. März 2027', [['10:00','Schauraum','Ein Bild, eine Stunde'],['14:00','Denkraum','Gespräch: Bilder ohne Gegenstand in der Bilderflut'],['16:00','Werkraum','Workshop: Punkt, Linie, Fläche']]],
@@ -1993,7 +2009,7 @@ function zeigeRaum(name, ausVerlauf){
   $('rWeiter').innerHTML = `<li><a class="wk" href="#programm" data-ziel="programm" style="--lc:#8C9184"><span class="wl-t">Zum gemeinsamen Programm</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`
     + Object.keys(RAEUME).filter(n => n !== name).map(n => `<li><a class="wk" href="#" data-ziel="raum" data-raum="${n}" style="--lc:${RAUMLINIE[n]}"><span class="wl-t">${RAEUME[n].rubrik}</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></li>`).join('');
   $('rBilder').innerHTML = R.galerie.map(([datei, wer, w, h]) =>
-    `<figure style="--r:${(w/h).toFixed(4)}"><img src="bild/${datei}" alt="Werk von ${wer}" draggable="false" width="${w}" height="${h}" decoding="async"><figcaption>${wer}</figcaption></figure>`).join('');
+    `<figure style="--r:${(395/557).toFixed(4)}"><img src="bild/${datei}" alt="Werk von ${wer}" draggable="false" width="${w}" height="${h}" decoding="async"><figcaption>${wer}</figcaption></figure>`).join('');
   $('rBilder').scrollLeft = 0;
   requestAnimationFrame(() => galPlatz(true));
   raumSeite.querySelectorAll('.r-karten .karte').forEach(k => { k.hidden = k.querySelector('[data-raum]').dataset.raum === name; if (k._setze) k._setze(false); });   // 27.11.: Karten statt Raum-Felder
@@ -2311,10 +2327,11 @@ const flySub = $('flySub');
 let subFrom = null, satzS = 1;
 function showMark(){
   const vw = innerWidth, vh = innerHeight;
-  const w = isMobile() ? Math.min(vw*0.86, 440) : Math.min(vw*0.66, 1000), s = w/STAPEL.w, h = STAPEL.h*s;
+  const w0 = isMobile() ? Math.min(vw*0.86, 440) : Math.min(vw*0.66, 1000);          // Buchstabengrösse wie bisher (bezogen auf 1440)
+  const s = Math.min(w0/1440, vw*0.9/STAPEL.w), w = STAPEL.w*s, h = STAPEL.h*s;      // ganze versetzte Gruppe passt in den Bildschirm
   const x0 = (vw-w)/2, y0 = (vh-h)/2; satzS = s;
-  flyFrom = { x:x0 + STAPEL.wx*s, y:y0, w:WB.w*s, h:WB.h*s };          // «Augenblick», mittig
-  subFrom = { x:x0, y:y0 + STAPEL.sy*s, w:SB.w*s };                    // «im Sehen verweilen», mittig darunter
+  flyFrom = { x:x0 + STAPEL.wx*s, y:y0, w:WB.w*s, h:WB.h*s };          // «Augenblick» links in der Gruppe
+  subFrom = { x:x0 + STAPEL.sx*s, y:y0 + STAPEL.sy*s, w:SB.w*s };      // «im Sehen verweilen» versetzt darunter; beim Gleiten rückt es ganz in die Treppe
   paintWord(flyFrom);
   for (const el of [fly, wordCv, flySub]){ el.hidden = false; el.style.transition = 'none'; el.style.transform = 'none'; }
   place(fly, flyFrom); place(wordCv, flyFrom); place(flySub, subFrom);
@@ -2524,7 +2541,7 @@ function zeigeHinweis(){
 }
 /* 27.11.: Feld dreht sich in die Farbe, die im Bild vorherrscht (gleiche Zählung wie beim Festhalten) */
 const WEITER_FARBE = ['#F6CD51', '#5191E4', '#7FC150'];   // 70 % der vollen Farbe (wie Kreis und Raumkarten)
-const WEITER_LINIE = ['#B58600', '#0762D9', '#48A605'];   // volle Farbe für die Randlinie
+const WEITER_LINIE = ['#F2B807', '#0762D9', '#48A605'];   // volle Farbe für die Randlinie
 let linieAt = 0;
 function weiterLinie(now){   // höchstens alle 0,6 s: welche Farbe sieht man im Bild am meisten?
   if (!ready || frozen || !userForms || now - linieAt < 600) return;
