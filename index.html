@@ -9,7 +9,7 @@
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
    12.12.: Gelb-Linien wieder volles Gelb #F2B807 (statt Ocker), Home mit klarer Zeile (Maus/Finger), Wortmarke im Übergang versetzt,
-   Über: Sätze nach der Frage untereinander. Ankunftskarten: Werk beim Drehen im Vollformat (mittig beschnitten).
+   Über: Sätze nach der Frage untereinander. Ankunftskarten: «Werk beim Drehen» ausgeschaltet (KARTEN_WERK = false).
    11.12.: Treppe in allen Titeln/Zitaten (feste Umbrüche, Stufen), Home «Wie malt / dein Sehen?» + «Bild festhalten»,
    Achse = Claim-Anfang (Wortmarke rückt nach links), Mobile-Rand 48, Ankunft-Rand 144, Assenza-Zitat entfällt,
    neue Raum-Hintergründe (Verlauf 60 %, Textur kräftiger, organischer Auslauf).
@@ -2432,7 +2432,7 @@ window.addEventListener('resize', () => { if (phase === 'ankunft') drawBand(); }
 })();
 /* ---------- Raumkarten: Überfahren macht die Karte grösser, Klick/Tippen dreht; Maus raus dreht zurück zur Farbe.
    Die Drehung geht immer weiter in dieselbe Richtung (0 → 180 → 360 …), nie zurück (25.11.) ---------- */
-const KARTEN_WERK = true;   // 5.12. Test: false = Karten zeigen vorne immer die Textur
+const KARTEN_WERK = false;   // 12.12.: aus (Entscheid Nicolas) – lenkt vom Raum ab, wirkt wie Bilderflut. true = Test «Werk beim Drehen» wieder an
 document.querySelectorAll('.karte').forEach(k => {
   const f = k.querySelector('.flaeche'), d = k.querySelector('.dreh');
   let start = null, winkel = 0;
