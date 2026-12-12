@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
+   12.12. (5): Keine Überlappung beim Landen – Mobile ohne fliegenden Claim (er kommt mit der Wortmarke der Ankunft, wenn «Augenblick» landet);
+   beim Landen werden die fliegenden Kopien von Transform auf ihre echte Grösse gesetzt, damit der Tausch gegen die echte Wortmarke
+   nicht sichtbar ist (verkleinerte Bilder wurden v. a. in Safari anders gerendert → Laufweite sprang).
    12.12. (4): Festhalten ruhiger – das Weiss kommt langsam (1,6 s, sanfter Anfang), Wortmarke steht länger (3,0 s ab Klick).
    Claim ohne eigene Bewegung: Desktop erscheint er nach «Augenblick» an seinem Platz in der Treppe, dann gleitet alles nach oben links.
    Mobile erscheint er erst, wenn «Augenblick» oben links gelandet ist – dafür ist «Augenblick» grösser (86 % der Breite).
@@ -2522,8 +2525,8 @@ function showMark(){
   const zd = reduced.matches ? 0 : CFG.zoomDur;
   veil.style.transition = `opacity ${d}s cubic-bezier(.45,0,.35,1)`; veil.style.opacity = 1;
   if (mob){
-    // Mobile: Claim erscheint an seinem Endplatz, wenn «Augenblick» oben links landet
-    flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.7}s ease ${hold + zd*0.8}s`; flySub.style.opacity = 1;
+    // 12.12. (5): Mobile – kein fliegender Claim. Er erscheint mit der Wortmarke der Ankunft, wenn «Augenblick» oben links landet.
+    flySub.hidden = true;
   } else {
     flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.9}s ease ${d*0.85}s`; flySub.style.opacity = 1;
     flySub.animate([{ transform:'translate(0px,0px) scale(1)' }, { transform:`translate(${subZiel.x - subFrom.x}px,${subZiel.y - subFrom.y}px) scale(${k})` }],
@@ -2551,7 +2554,14 @@ function startZoom(){
   wordCv.style.transition = `transform ${dur}s ${CFG.zoomEase}, opacity ${dur*0.6}s ease ${dur*0.15}s`;
   fly.style.transform = move; wordCv.style.transform = move;
   fly.classList.add('on'); wordCv.style.opacity = 0;
-  later(reveal, dur);
+  later(() => { landen(t, kt); reveal(); }, dur);
+}
+/* 12.12. (5): Beim Landen die fliegenden Kopien ohne Transform in ihrer echten Grösse setzen – so sehen sie genau aus wie die Wortmarke
+   der Ankunft, die gleich darüber einblendet (kein Sprung in Laufweite oder Strichstärke). */
+function landen(t, kt){
+  fly.style.transition = 'none'; fly.style.transform = 'none'; place(fly, { x:t.left, y:t.top, w:WB.w*kt });
+  if (!flySub.hidden){ flySub.getAnimations().forEach(a => a.cancel()); flySub.style.transition = 'none'; flySub.style.transform = 'none';
+    place(flySub, { x:t.left + SB.x*kt, y:t.top + SB.y*kt, w:SB.w*kt }); }
 }
 /* Ankunft blendet über dem gezoomten Bild ein; das Bild-Band liegt genau an derselben Stelle */
 function reveal(){
