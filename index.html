@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
+   12.12. (2): TEST Übergang zu den Raumseiten über Weiss mit Nachbild – ein schwacher, wolkiger Hauch der Gegenfarbe nach Goethe
+   (Gelb → Violett, Blau → Gelbrot, Grün → Purpur) erscheint und verblasst, dann die Raumseite. Schalter unten links (Nachbild / Farbe),
+   auch per Adresse ?uebergang=farbe oder ?uebergang=nachbild, Stärke per ?hauch=18 (Prozent).
    12.12.: Home – Farbe aus Tempo statt Richtung (schnell/hin und her = Gelb, ruhig und gerade = Blau, ruhig suchend/kreisend/Pausen = Grün;
    Maus braucht mehr Tempo für Gelb, ab 45 % Gelb im Bild noch mehr; schnelle Bewegung macht nicht mehr Formen). Erste Form erscheint sofort (14 px).
    Handy-Formen 80 % (vorher 62 %). Gelb gemalt: Pinsel setzt an und läuft trocken aus, die Malerei bestimmt die Kante.
@@ -717,6 +720,12 @@ button.pz-det[aria-expanded="true"]:hover .chev,button.pz-det[aria-expanded="tru
 .rt-dreh{will-change:transform}
 .rt-vorn{background:#fff;border:1px solid var(--linie)}   /* 27.11.: ohne Schrift – die Fläche färbt sich beim Drehen von Weiss in die Raumfarbe */
 .rt-rueck{transform:rotateY(180deg);background:rgb(var(--rgb))}
+/* 12.12. (2): Nachbild – wolkiger Hauch der Gegenfarbe auf der weissen Fläche (Test) */
+.rt-nach{position:absolute;inset:0;opacity:0;pointer-events:none}
+#ubSchalter{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:0;border:1.5px solid #8C9184;border-radius:20px;background:#fff;overflow:hidden;font:300 13px/1 bree,sans-serif}
+#ubSchalter button{all:unset;cursor:pointer;padding:9px 12px;color:#62685E}
+#ubSchalter button[aria-pressed=true]{background:#242823;color:#fff}
+#ubSchalter span{padding:9px 4px 9px 12px;color:#62685E}
 
 /* 4.12. (4): Programm + Über den Kongress – das gemalte Bild als Band über die ganze Breite, oben und unten mit dem weissen Schleier
    (wie das Bild-Band der Ankunft). Ohne eigenes Bild: Hintergrund (Nicolas). */
@@ -1229,7 +1238,8 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
   </div>
 </div>
 
-<div id="raumTor" hidden aria-hidden="true"><div class="rt-dreh"><div class="rt-vorn"></div><div class="rt-rueck"></div></div></div>
+<div id="ubSchalter" role="group" aria-label="Test: Übergang zu den Räumen"><span>Übergang</span><button type="button" data-ub="nachbild">Nachbild</button><button type="button" data-ub="farbe">Farbe</button></div>
+<div id="raumTor" hidden aria-hidden="true"><div class="rt-dreh"><div class="rt-vorn"><div class="rt-nach"></div></div><div class="rt-rueck"></div></div></div>
 <dialog id="bildFenster" aria-label="Dein Augenblick, ganzes Bild">
   <div class="bf-bild" id="bfBild" tabindex="-1" autofocus><div class="bf-dreh" id="bfDreh">
     <div class="bf-farbe" aria-hidden="true"></div>
@@ -2244,6 +2254,7 @@ function raumTor(name, karte, pille){   // 5.12. (6): pille = Knopf am Ende des 
   t.animate([von, nach], { duration:dur, easing:ease });
   const rad0 = pille ? (pille === true ? (r.height/2)+'px' : pille+'px') : '8px';
   t.querySelectorAll('.rt-vorn,.rt-rueck').forEach(f => f.animate([{ borderRadius:rad0 }, { borderRadius:'0px' }], { duration:dur, easing:ease, fill:'forwards' }));
+  if (UEBERGANG === 'nachbild') return nachbildWachsen(t, vorn, karte, farbe, GEGEN[R.cls], r, rand, dur, () => zeigeRaum(name));
   if (pille) return torWachsen(t, vorn, karte, farbe, dur, () => zeigeRaum(name));
   vorn.animate([{ backgroundColor:'#fff', borderColor:'#d9ddd2' }, { backgroundColor:farbe, borderColor:farbe }], { duration:dur*0.5, easing:'ease-in', fill:'forwards' });   // Weiss → Raumfarbe bis zur Kante
   const a = d.animate([{ transform:'rotateY(0deg)' }, { transform:'rotateY(180deg)' }], { duration:dur, easing:ease, fill:'forwards' });
@@ -2275,6 +2286,50 @@ function torWachsen(t, vorn, el, farbe, dur, weiter){
   g.onfinish = () => {
     weiter();
     const aus = t.animate([{ opacity:1 }, { opacity:0 }], { duration:weiss ? 500 : 700, easing:'ease', fill:'forwards' });
+    aus.onfinish = () => { t.hidden = true; t.getAnimations({ subtree:true }).forEach(x => x.cancel()); el.style.visibility = ''; };
+  };
+}
+/* 12.12. (2): TEST Nachbild. Wer lange in eine Farbe schaut und dann auf Weiss blickt, sieht schwach die Gegenfarbe.
+   Der Knopf ist in der Raumfarbe (beim Darüberfahren schon 1,4 s), die Fläche wächst und wird dabei weiss, darin erscheint
+   ein wolkiger Hauch der Gegenfarbe nach Goethes Farbkreis, verblasst, und die Raumseite blendet ein. */
+const GEGEN = { 'raum-gelb':'110,63,168', 'raum-blau':'224,112,31', 'raum-gruen':'180,36,106' };   // Violett · Gelbrot · Purpur
+const UB_PARAM = new URLSearchParams(location.search);
+let UEBERGANG = 'nachbild';
+try { UEBERGANG = localStorage.getItem('augenblick-uebergang') || UEBERGANG; } catch(e){}
+if (UB_PARAM.get('uebergang')) UEBERGANG = UB_PARAM.get('uebergang') === 'farbe' ? 'farbe' : 'nachbild';
+const HAUCH = Math.min(.6, Math.max(.03, (parseFloat(UB_PARAM.get('hauch')) || 18) / 100));
+function ubZeigen(){ document.querySelectorAll('#ubSchalter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ub === UEBERGANG))); }
+document.querySelectorAll('#ubSchalter button').forEach(b => b.addEventListener('click', () => {
+  UEBERGANG = b.dataset.ub; ubZeigen();
+  try { localStorage.setItem('augenblick-uebergang', UEBERGANG); } catch(e){}
+}));
+ubZeigen();
+function nachbildWachsen(t, vorn, el, farbe, gegen, r, rand, dur, weiter){
+  const lc = getComputedStyle(el).getPropertyValue('--lc').trim() || farbe;
+  const nach = t.querySelector('.rt-nach');
+  // Mitte der Wolke dort, wo der Knopf war (in Prozent der gewachsenen Fläche)
+  const bx = Math.round((r.left + r.width/2 + rand) / (innerWidth + 2*rand) * 100);
+  const by = Math.round((r.top + r.height/2 + rand) / (innerHeight + 2*rand) * 100);
+  const c = a => `rgba(${gegen},${(HAUCH*a).toFixed(3)})`;
+  nach.style.background =
+    `radial-gradient(42% 48% at ${bx}% ${by}%, ${c(1)} 0%, ${c(.55)} 45%, ${c(0)} 100%),` +
+    `radial-gradient(34% 40% at ${Math.max(12, bx - 28)}% ${Math.max(15, by - 30)}%, ${c(.5)} 0%, ${c(0)} 100%),` +
+    `radial-gradient(30% 44% at ${Math.min(88, bx + 30)}% ${Math.max(12, by - 38)}%, ${c(.4)} 0%, ${c(0)} 100%)`;
+  // Fläche: beginnt in der Raumfarbe (Knopfgrösse) und wird beim Wachsen weiss
+  vorn.animate([
+      { backgroundColor:farbe, borderColor:lc },
+      { backgroundColor:'#fff', borderColor:'transparent', offset:.45 },
+      { backgroundColor:'#fff', borderColor:'transparent' }],
+    { duration:dur, easing:'ease-out', fill:'forwards' });
+  const unschaerfe = Math.round(Math.min(innerWidth, 1440) * 0.035);
+  t.animate([{ filter:'blur(0px)' }, { filter:`blur(${unschaerfe}px)`, offset:.3 }, { filter:`blur(${unschaerfe}px)` }], { duration:dur, easing:'ease-out', fill:'forwards' });
+  // Hauch: erscheint, während das Weiss den Bildschirm füllt, steht kurz, verblasst mit dem Einblenden der Raumseite
+  const halt = 650, ganz = dur + halt;
+  nach.animate([{ opacity:0 }, { opacity:0, offset:.3 }, { opacity:1, offset:.75 }, { opacity:1 }], { duration:ganz, easing:'ease-in-out', fill:'forwards' });
+  const g = vorn.animate([{ opacity:1 }, { opacity:1 }], { duration:ganz });
+  g.onfinish = () => {
+    weiter();
+    const aus = t.animate([{ opacity:1 }, { opacity:0 }], { duration:1000, easing:'ease', fill:'forwards' });
     aus.onfinish = () => { t.hidden = true; t.getAnimations({ subtree:true }).forEach(x => x.cancel()); el.style.visibility = ''; };
   };
 }
