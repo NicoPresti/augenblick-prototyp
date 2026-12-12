@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="https://use.typekit.net/png5wew.css">
 <style>
 /* Augenblick · Home → Zoom → Ankunft → Raum → Programm → Über den Kongress · Stand 12.12.2026
+   12.12. (4): Festhalten ruhiger – das Weiss kommt langsam (1,6 s, sanfter Anfang), Wortmarke steht länger (3,0 s ab Klick).
+   Claim ohne eigene Bewegung: Desktop erscheint er nach «Augenblick» an seinem Platz in der Treppe, dann gleitet alles nach oben links.
+   Mobile erscheint er erst, wenn «Augenblick» oben links gelandet ist – dafür ist «Augenblick» grösser (86 % der Breite).
+   Programm Mobile: «Drei Tage, / in denen / der Blick zur / Ruhe kommt.» (Figma).
    12.12. (3): Home – Infozeile wie Plakat (Bree Serif Regular, Grundlinie auf der Mittellinie einer gedachten nächsten Zeile der Frage,
    per JS gemessen). Festhalten: um «Augenblick» wird es weiss, das Gemalte in den Buchstaben bleibt sichtbar; danach erscheint der Claim
    und rückt von da an ohne Halt nach rechts bis in die Treppe oben links. Ankunft Desktop: Kategoriezeile zweizeilig (wie Figma).
@@ -1096,7 +1100,7 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
   <div class="eigen-band" aria-hidden="true"><canvas></canvas></div>
   <div class="p-inhalt">
     <section class="p-hero" aria-labelledby="pTitel">
-      <h1 id="pTitel"><span class="tr-d"><span class="st s1">Drei Tage,</span><span class="st s0">in denen der Blick</span><span class="st s2">zur Ruhe kommt.</span></span><span class="tr-m"><span class="st s2">Drei Tage,</span><span class="st s0">in denen</span><span class="st s1">der Blick</span><span class="st s2">zur Ruhe</span><span class="st s3">kommt.</span></span></h1>
+      <h1 id="pTitel"><span class="tr-d"><span class="st s1">Drei Tage,</span><span class="st s0">in denen der Blick</span><span class="st s2">zur Ruhe kommt.</span></span><span class="tr-m"><span class="st s2">Drei Tage,</span><span class="st s0">in denen</span><span class="st s1">der Blick zur</span><span class="st s2">Ruhe kommt.</span></span></h1>
       <div class="datum-zeile"><p class="seiten-datum">5.–7. März 2027 · Basel</p><a class="anm-knopf" href="#" data-soon><span>Zur Anmeldung</span><span class="pfeil" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></a></div>
       <p class="p-leit">Noch nie gab es so viele Bilder – und so wenig Zeit, sie wirklich zu sehen. Ungegenständliche Kunst stellt sich dieser Eile entgegen: Sie zeigt nichts, was wir schnell erkennen könnten, und gibt dem Blick so seine Zeit zurück. Drei Tage lang verweilst, ergründest und gestaltest du – im Schauraum, im Denkraum und im Werkraum, so wie es dich gerade zieht.</p>
     </section>
@@ -1335,8 +1339,7 @@ const WM_W = 1881.65, WM_H = 336.57;
 /* 4.12. (3): Im Übergang steht die Wortmarke zentriert untereinander in der Mitte; beim Landen oben links rückt
    «im Sehen verweilen» nach rechts in die Treppe. Gleiche Buchstabengrösse, nur die Zeile liegt anders. */
 const WB = { w:1205, h:245 };                              // «Augenblick» (Treppe-Koordinaten)
-const SB = { x:441.66, y:208.67, w:1440, h:128 };
-const CLAIM_START = 110;   // 12.12. (3): Claim erscheint 25 % des Endversatzes eingerückt und rückt von dort nach rechts          // «im Sehen verweilen» in der Treppe
+const SB = { x:441.66, y:208.67, w:1440, h:128 };          // «im Sehen verweilen» in der Treppe
 const STAPEL = { w:1705, wx:0, sx:265, sy:250, h:378 };   // 12.12.: im Übergang schon versetzt (Treppe angedeutet, «im Sehen verweilen» 60 % des Endversatzes nach rechts), nicht mehr zentriert untereinander
 const WM = {"word": ["M942.59,12.08c0-7.88-4.29-12.08-13.73-12.08-14.59,0-26.89,14.44-28.61,38.34,28.89-2.1,42.34-13.13,42.34-26.26Z", "M102.5,11.65l57.5,166.25h-45.25l-11.5-35.5h-49.75l-11.5,35.5H0L54.5,11.65h48ZM78.75,51.65h-1.25l-16.75,59.25h35.25l-17.25-59.25Z", "M167.5,135.9V50.15h41.75v80.25c0,11.5,1.5,19.25,12.25,19.25,8.5,0,15-8.25,15-17V50.15h41.75v103.5l2.75,24.25h-35.25l-2-12.25h-1c-7.75,10.5-19.5,15.5-32.75,15.5-28.5,0-42.5-15-42.5-45.25Z", "M549.49,50.15h34.5l2.5,13.5c8-10.75,19.75-17.5,36.5-17.5,24.5,0,40,13.75,40,44.25v87.5h-41.75v-80.25c0-11.75-1.5-19.5-11.5-19.5s-16,8-16,18.5v81.25h-41.5v-102.25l-2.75-25.5Z", "M684.49,171.4V4.15h41.75v49c5.75-4,14.5-7,25.5-7,29.75,0,48.75,20.25,48.75,62.25,0,48.75-22.75,73.5-63.5,73.5-18.75,0-41.25-4.75-52.5-10.5ZM759.24,113.65c0-20-3.25-38-19.75-38-7.25,0-13.25,4.75-13.25,12v62.75c3.75,1.5,8.5,2.5,12.75,2.5,15,0,20.25-14.5,20.25-39.25Z", "M817.49,132.65V4.15h41.75v128.5c0,11.25,3,16.5,11,16.5,3.75,0,8.75-1.5,14.5-4l9,27.5c-9,6.5-23.75,9.25-35,9.25-38.75,0-41.25-25.25-41.25-49.25Z", "M958.48,115.4c0-49.5,31.75-69.25,61.75-69.25,18,0,36.25,5.75,49,26l-25.5,21.5c-6-8.25-12.5-14.5-21.75-14.5-13.75,0-21.75,12-21.75,34.5s8.5,35.75,25.25,35.75c8.75,0,16-3,26.25-10.25l14.75,28.25c-11.5,8.75-27.25,14.5-47,14.5-37.5,0-61-23-61-66.5Z", "M1121.73,4.15v69.25h1c8.25-15.75,21.25-27.25,43-27.25,20.5,0,34.25,11,34.25,32.25s-10.5,35.25-26.5,45l31,54.5h-48l-22.75-43.75c-2.25.5-9,1-12,1v42.75h-42V4.15h42ZM1158.48,88.65c0-7.5-3.75-11.5-12-11.5-12.75,0-23.5,13.75-25,36.5,25.25-2,37-12.5,37-25Z", "M525.74,140.15c-7.75,5.25-18.75,10.75-30.75,10.75-15.25,0-23-9.5-24.75-20.25,26.5-1.5,65.5-9.25,65.5-45.25,0-26.5-17.5-39.25-43.75-39.25-41.35,0-63.05,33.14-64.19,68.32-4.79,1.63-9.76,3.47-14.8,5.52V55.4c-14.5-6-36.25-9.25-51.25-9.25-38.5,0-65.75,22.5-65.75,65.5,0,32.75,18.5,50,39,53-16.5,12-26.75,26.5-26.75,44.5,0,21.25,15,35,45,35,36,0,55-21.75,58.5-58,.75-6.25,1.25-22.25,1.25-28.5v-10.14c5.87-2.23,11.83-4.39,17.52-6.35,6.45,24.83,24.58,40.74,58.47,40.74,27.75,0,46.75-13,48-14.25l-11.25-27.5ZM361.25,75.65c3.75,0,7,.5,10,1.5v49.5c0,11.75-7,17.5-15.5,17.5-16,0-18-17-18-33.25,0-20.25,8-35,23.5-35.25ZM372,187.9c0,17-3.5,26.5-15.5,26.5-7.5,0-12.25-3.75-12.25-12.75,0-15.5,12.75-27.75,27.75-36.25v22.5ZM489.49,75.4c6.25,0,10.25,4,10.25,10.25,0,12.25-17.75,18-31.25,18.75.75-17.25,8.5-29,21-29Z", "M900.75,177.98h42V47.5c-7,6.6-20.31,12.48-41.74,17.53"], "sub": ["M441.66,218.77c0-5.23,3.97-9.38,9.38-9.38s9.38,3.97,9.38,9.38-4.15,9.56-9.56,9.56-9.2-3.97-9.2-9.56ZM458.07,244.38v89.66h-14.25v-89.66h14.25Z", "M483.51,244.38h11.91l1.8,12.81c6.31-9.92,16.42-15.33,27.42-15.33,12.09,0,20.93,4.87,25.8,16.6,5.77-11,16.6-16.6,27.96-16.6,18.58,0,28.86,11.18,28.86,31.75v60.43h-14.07v-56.65c0-12.81-2.71-24.35-18.4-24.35-12.45,0-21.65,10.46-21.65,21.47v59.53h-14.07v-56.47c0-11.55-1.62-24.54-18.4-24.54-12.81,0-21.65,11.01-21.65,22.37v58.63h-14.07v-76.13l-1.44-13.53Z", "M666.62,325.2l5.95-11.73c5.59,3.79,18.4,10.1,32.65,10.1,12.09,0,25.08-3.61,25.08-22.01,0-14.43-12.81-18.58-26.88-23.09-16.24-5.05-34.28-11.19-34.28-33.38,0-20.02,15.52-33.19,38.07-33.19,16.24,0,30.49,7.58,38.97,16.06l-7.94,9.74c-9.38-8.12-19.84-13.35-31.03-13.35-10.28,0-23.09,4.33-23.09,19.3s12.09,18.22,27.6,23.09c16.6,5.23,33.55,11.73,33.55,34.46s-14.97,35-40.41,35c-17.32,0-33.37-7.04-38.25-11.01Z", "M762.06,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.84-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM816.9,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M864.89,208.67v46.72c6.86-9.56,17.5-13.53,27.6-13.53,18.76,0,28.68,10.46,28.68,31.03v61.16h-14.07v-57.37c0-12.63-2.71-23.63-18.4-23.63-13.17,0-23.81,11.37-23.81,22.19v58.81h-14.07v-125.38h14.07Z", "M942.82,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.84-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM997.67,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1030.5,244.38h12.27l1.62,12.99c6.85-10.1,17.32-15.51,29.04-15.51,18.58,0,28.68,10.46,28.68,31.03v61.16h-14.07v-56.83c0-13.35-2.89-24.17-18.04-24.17-13.89,0-24.35,11.37-24.35,22.19v58.81h-14.07v-76.13l-1.08-13.53Z", "M1166.71,305.18v-60.8h14.07v55.74c0,13.17.72,25.08,16.6,25.08,19.3,0,25.62-20.93,25.62-40.59,0-16.42-3.25-29.22-6.13-40.23h14.07c3.25,11.01,5.95,24.17,5.95,38.25,0,31.93-13.35,53.94-41.31,53.94-19.12,0-28.86-9.2-28.86-31.39Z", "M1255.11,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1309.95,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1342.78,244.38h12.27l1.62,13.53c3.43-9.2,12.27-16.06,22.55-16.06,5.77,0,11,1.44,14.25,3.43l-3.61,11.91c-3.43-1.98-7.94-3.43-12.45-3.43-11.55,0-18.76,10.46-19.3,22.55v57.73h-14.07v-77.39l-1.26-12.27Z", "M1407.37,306.26v-61.88h14.07v54.66c0,13.35.36,26.34,16.42,26.34,12.63,0,22.19-10.82,22.19-22.19v-58.81h14.07v55.56c0,12.99.9,25.44,16.06,25.44,20.93,0,23.63-26.16,23.63-42.57,0-14.97-3.61-27.24-6.68-38.43h13.89c3.25,11.01,6.49,23.45,6.49,37.7,0,32.29-11.55,54.48-37.7,54.48-13.71,0-21.11-7.04-23.99-17.32-8.12,12.99-18.58,17.32-30.13,17.32-18.22,0-28.32-9.56-28.32-30.31Z", "M1545.56,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1600.4,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1631.97,218.77c0-5.23,3.97-9.38,9.38-9.38s9.38,3.97,9.38,9.38-4.15,9.56-9.56,9.56-9.2-3.97-9.2-9.56ZM1648.39,244.38v89.66h-14.25v-89.66h14.25Z", "M1674.91,307.53v-98.86h14.25v98.14c0,13.89,2.52,18.58,11.36,18.58,4.15,0,8.48-1.44,11.91-3.07l3.25,9.92c-3.79,2.52-11,4.33-18.4,4.33-21.11,0-22.37-13.89-22.37-29.04Z", "M1722.36,290.57c0-26.7,14.97-48.71,41.85-48.71,16.78,0,26.34,9.02,26.34,22.37,0,29.41-37.34,31.75-54.12,31.21.72,14.61,7.76,29.95,26.7,29.95,12.27,0,19.85-5.77,23.09-8.3l5.41,9.56c-4.51,3.79-14.79,9.92-29.23,9.92-28.14,0-40.05-19.12-40.05-46ZM1777.2,265.85c0-8.48-5.59-13.53-13.71-13.53-19.3,0-26.7,18.22-27.24,32.29,9.74.72,40.95-.54,40.95-18.76Z", "M1810.03,244.38h12.27l1.62,12.99c6.86-10.1,17.32-15.51,29.04-15.51,18.58,0,28.68,10.46,28.68,31.03v61.16h-14.07v-56.83c0-13.35-2.89-24.17-18.04-24.17-13.89,0-24.35,11.37-24.35,22.19v58.81h-14.07v-76.13l-1.08-13.53Z"]};
 </script>
@@ -1811,8 +1814,8 @@ const isMobile = () => matchMedia('(max-width: 767px)').matches;
 const ZNAME = ['Gelb','Blau','Grün'];
 let dbgAt = 0, spot = null, phase = 'paint', timers = [], liveSpotAt = 0, liveSpot = null;
 
-CFG.markIn = 0.8;          // Wortmarke blendet ein (s)
-CFG.markHold = 2.2;        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
+CFG.markIn = 1.6;   /* 12.12. (4): vorher 0.8 – wirkte plötzlich */           // Wortmarke blendet ein (s)
+CFG.markHold = 3.0;   /* 12.12. (4): vorher 2.2 */        // ab dem Klick: so lange steht die Wortmarke, bevor Zoom und Gleiten beginnen (s)
 CFG.markHoldDebug = 4.5;   // mit Debug-Ansicht etwas länger, damit man den Rahmen sieht
 CFG.zoomDur = 1.4;         // Zoom und Gleiten der Wortmarke (s), sanft auslaufend
 CFG.zoomEase = 'cubic-bezier(.45,0,.15,1)';
@@ -2498,32 +2501,34 @@ function paintWord(r){
 const flySub = $('flySub');
 let subFrom = null, satzS = 1;
 function showMark(){
-  const vw = innerWidth, vh = innerHeight;
-  const w0 = isMobile() ? Math.min(vw*0.86, 440) : Math.min(vw*0.66, 1000);          // Buchstabengrösse wie bisher (bezogen auf 1440)
-  const s = Math.min(w0/1440, vw*0.9/WM_W), w = WM_W*s, h = STAPEL.h*s;   // 12.12. (3): zentriert auf die ganze Treppe – der Claim rückt bis dorthin, ohne über den Rand zu laufen
+  const vw = innerWidth, vh = innerHeight, mob = isMobile();
+  // 12.12. (4): Desktop – Gruppe (Treppe) zentriert. Mobile – nur «Augenblick», darum grösser; der Claim kommt erst oben links dazu.
+  const s = mob ? Math.min(vw*0.86/WB.w, vh*0.3/WB.h)
+                : Math.min(Math.min(vw*0.66, 1000)/1440, vw*0.9/WM_W);
+  const w = (mob ? WB.w : WM_W)*s, h = (mob ? WB.h : WM_H)*s;
   const x0 = (vw-w)/2, y0 = (vh-h)/2; satzS = s;
-  flyFrom = { x:x0 + STAPEL.wx*s, y:y0, w:WB.w*s, h:WB.h*s };          // «Augenblick» links in der Gruppe
-  subFrom = { x:x0 + CLAIM_START*s, y:y0 + STAPEL.sy*s, w:SB.w*s };   // 12.12. (3): «im Sehen verweilen» beginnt weiter links und rückt ohne Halt nach rechts
+  flyFrom = { x:x0, y:y0, w:WB.w*s, h:WB.h*s };
+  const t = $('wmImg').getBoundingClientRect(), kt = t.width/WM_W, k = kt/s;   // Ziel: Treppe auf der Ankunft
+  const subZiel = { x:t.left + SB.x*kt, y:t.top + SB.y*kt, w:SB.w*kt };
+  subFrom = mob ? subZiel : { x:x0 + SB.x*s, y:y0 + SB.y*s, w:SB.w*s };      // Desktop: gleich am richtigen Platz in der Treppe
   paintWord(flyFrom);
   for (const el of [fly, wordCv, flySub]){ el.hidden = false; el.style.transition = 'none'; el.style.transform = 'none'; el.getAnimations().forEach(a => a.cancel()); }
   place(fly, flyFrom); place(wordCv, flyFrom); place(flySub, subFrom);
-  /* 12.12. (3): Das Gemalte in den Buchstaben ist sofort da (es liegt genau dort, wo es gemalt wurde) – nur ringsum wird es weiss.
-     Erst danach erscheint der Claim. */
+  /* Das Gemalte in den Buchstaben bleibt sichtbar (es liegt genau dort, wo es gemalt wurde) – ringsum wird es langsam weiss. */
   fly.classList.remove('on'); veil.style.transition = 'none'; veil.style.opacity = 0; wordCv.style.opacity = 1; flySub.style.opacity = 0;
   void wordCv.offsetWidth;
   const d = reduced.matches ? 0 : CFG.markIn;
   const hold = reduced.matches ? 1.2 : (debugBox.hidden ? CFG.markHold : CFG.markHoldDebug);
-  const zd = reduced.matches ? 0 : CFG.zoomDur, claimAb = reduced.matches ? 0 : d*0.95;
-  veil.style.transition = `opacity ${d}s ease`; flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.7}s ease ${claimAb}s`;
-  veil.style.opacity = 1; flySub.style.opacity = 1;
-  // Claim: Gleiten der ganzen Wortmarke (wie «Augenblick», ab dem Zoom) + eigene Bewegung nach rechts vom Erscheinen bis zur Treppe
-  const t = $('wmImg').getBoundingClientRect(), kt = t.width/WM_W, k = kt/s;
-  const relEnde = (SB.x - CLAIM_START)*s;
-  const tx = t.left + SB.x*kt - subFrom.x - k*relEnde, ty = t.top + SB.y*kt - subFrom.y;
-  flySub.animate([{ transform:'translate(0px,0px) scale(1)' }, { transform:`translate(${tx}px,${ty}px) scale(${k})` }],
-    { delay:hold*1000, duration:Math.max(1, zd*1000), easing:CFG.zoomEase, fill:'both' }).persist();   // persist: sonst räumt der Browser die fertige Animation weg
-  flySub.animate([{ transform:'translateX(0px)' }, { transform:`translateX(${relEnde}px)` }],
-    { delay:claimAb*1000, duration:Math.max(1, (hold - claimAb + zd)*1000), easing:'cubic-bezier(.3,.12,.3,1)', fill:'both', composite:'add' }).persist();
+  const zd = reduced.matches ? 0 : CFG.zoomDur;
+  veil.style.transition = `opacity ${d}s cubic-bezier(.45,0,.35,1)`; veil.style.opacity = 1;
+  if (mob){
+    // Mobile: Claim erscheint an seinem Endplatz, wenn «Augenblick» oben links landet
+    flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.7}s ease ${hold + zd*0.8}s`; flySub.style.opacity = 1;
+  } else {
+    flySub.style.transition = `opacity ${reduced.matches ? 0 : 0.9}s ease ${d*0.85}s`; flySub.style.opacity = 1;
+    flySub.animate([{ transform:'translate(0px,0px) scale(1)' }, { transform:`translate(${subZiel.x - subFrom.x}px,${subZiel.y - subFrom.y}px) scale(${k})` }],
+      { delay:hold*1000, duration:Math.max(1, zd*1000), easing:CFG.zoomEase, fill:'both' }).persist();   // gleitet mit «Augenblick» nach oben links
+  }
   later(startZoom, hold);
 }
 /* Zoom: reine Vergrösserung um einen festen Punkt (kein Schwenk), gleichzeitig gleitet die Wortmarke nach oben links */
