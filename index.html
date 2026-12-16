@@ -22,6 +22,9 @@
    per JS gemessen). Festhalten: um «Augenblick» wird es weiss, das Gemalte in den Buchstaben bleibt sichtbar; danach erscheint der Claim
    und rückt von da an ohne Halt nach rechts bis in die Treppe oben links. Ankunft Desktop: Kategoriezeile zweizeilig (wie Figma).
    Programm Desktop: «zur Ruhe kommt.» eine Stufe weiter (s2), damit «Drei» und «zur» nicht gleich stehen.
+   16.12.: Home Desktop – Infozeile «Klick einmal und beweg dann die Maus über die Fläche.» (vorher bewegten viele die Maus, ohne zu klicken).
+   Sobald «Bild festhalten» unten erscheint, steht oben links «Neu beginnen» (wie «Überspringen», nur Desktop): leert die Fläche, Satz kommt wieder.
+   Ankunft: runder Knopf mit Spitze nach unten, unten in der Mitte (erscheint 1,2 s nachdem die Ankunft ganz da ist, geht beim ersten Scrollen); Klick scrollt zum Farbsatz.
    15.12.: Raum-Hintergründe neu aus Figma (neue Texturen bild/raum-*.jpg, Höhen und Verlauf je Raum).
    12.12. (2): Übergänge der Knöpfe entfernt (keine wachsende Fläche mehr, weder Raumfarbe noch Weiss): Klick führt direkt zur Zielseite.
    Die Raum-Knöpfe färben sich beim Darüberfahren weiterhin. Nachbild-Test (Gegenfarbe nach Goethe) ausprobiert und verworfen.
@@ -989,6 +992,22 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
   .r-bild{--va:.6;height:var(--vhm)}
   .r-tex{height:var(--thm);background-image:var(--bgm)}
 }
+/* 16.12.: «Neu beginnen» oben links auf Home (nur Desktop), sobald «Bild festhalten» erscheint – Schrift wie «Überspringen» */
+.h-neu{position:absolute;z-index:3;top:24px;left:max(32px,calc((100% - 1248px)/2));font-size:14px;line-height:20px;opacity:0;pointer-events:none;transition:opacity .8s ease}
+#homeChrome.weiter-da .h-neu{opacity:1;pointer-events:auto}
+@media (max-width:767px){.h-neu{display:none}}
+/* 16.12.: Ankunft – Knopf «weiter nach unten»: Kreis wie die neutralen Knöpfe (Linie grau 1,5 px, weiss), Spitze nach unten, nickt leicht */
+.runter{position:fixed;z-index:24;left:50%;bottom:32px;width:44px;height:44px;margin-left:-22px;padding:0;box-sizing:border-box;border:1.5px solid #8C9184;border-radius:50%;
+  background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+.runter.da{opacity:1;pointer-events:auto}
+.runter-sp{display:block;width:20px;height:20px;transition:transform .3s ease}
+.runter svg{display:block;width:20px;height:20px;transform:rotate(90deg);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.runter.da .runter-sp{animation:runterNicken 2.4s ease-in-out 1s infinite}
+@keyframes runterNicken{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media (hover:hover){.runter:hover .runter-sp{animation:none;transform:translateY(4px)}}
+.runter:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:767px){.runter{width:40px;height:40px;margin-left:-20px;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px))}}
+@media (prefers-reduced-motion:reduce){.runter.da .runter-sp{animation:none}}
 /* 11.12.: Assenza-Zitat auf der Ankunft entfällt (Entscheid Nicolas) – Zitatblock = nur Farbsatz */
 .zitat-ass{display:none}
 </style>
@@ -999,11 +1018,12 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
   <p id="rest" aria-live="polite"></p>
   <div id="leadTop" aria-hidden="true">
     <div class="lead-block"><p id="leadSatz"><span class="st s2">Wie malt</span><span class="st s0">dein Sehen?<i class="gl" id="glFrage"></i></span></p>
-    <p id="leadInfo"><i class="gl" id="glInfo"></i><span class="info-maus">Beweg die Maus über die Fläche.</span><span class="info-finger">Fahr mit dem Finger über die Fläche.</span></p></div>
+    <p id="leadInfo"><i class="gl" id="glInfo"></i><span class="info-maus">Klick einmal und beweg dann die Maus über die Fläche.</span><span class="info-finger">Fahr mit dem Finger über die Fläche.</span></p></div>
   </div>
 </main>
 <div id="homeChrome">
   <div class="h-weiter" id="hWeiter"><button class="rf weiter" id="hinweis" type="button"><span class="rf-dreh"><span class="rf-vorn"><span>Bild festhalten</span><span class="pfeil pfeil-abst" aria-hidden="true"><svg class="pf" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></span><span class="rf-rueck" aria-hidden="true"></span></span></button><a class="h-skip" id="hSkip" href="#programm">Überspringen</a></div>
+  <a class="h-knopf h-neu" id="hNeu" href="#" aria-label="Neu beginnen: Fläche leeren">Neu beginnen</a>
   <div class="h-oben">
     <nav class="h-nav" id="hNav" aria-label="Schnellzugang">
       <a class="h-knopf" id="hKnopf" href="#programm">Überspringen</a>
@@ -1043,6 +1063,7 @@ h1:has(.st),h2:has(.st),.d3s:has(.st),.frage:has(.st),#leadSatz{text-wrap:wrap;h
       <img class="s-m" src="data:image/webp;base64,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" alt="">
     </div>
   </div>
+  <button class="runter" id="runter" type="button" aria-label="Weiter nach unten"><span class="runter-sp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span></button>
   <div class="unten" id="unten">
     <section class="zitat" aria-label="Farbsatz">
       <div class="zitat-block" id="zitatBlock">
@@ -2588,7 +2609,7 @@ function reveal(){
   history.pushState({ seite:'ankunft' }, '', '#ankunft');
   drawBand();
   ankunft.classList.remove('pre');
-  later(() => { ankunft.classList.remove('spaet'); kreisLage(); raeumePlatz(); kreisLesen(); }, reduced.matches ? 0 : CFG.revealDur);
+  later(() => { ankunft.classList.remove('spaet'); kreisLage(); raeumePlatz(); kreisLesen(); runterZeigen(); }, reduced.matches ? 0 : CFG.revealDur);
   if (document.fonts) document.fonts.ready.then(() => { if (phase === 'ankunft') kreisLage(); });
   later(() => {
     home.hidden = true; $('wmImg').style.visibility = ''; fly.hidden = true; fly.classList.remove('on'); wordCv.hidden = true; flySub.hidden = true;   // Tausch in einem Bild
@@ -2608,7 +2629,7 @@ function restart(ausVerlauf){
   fly.hidden = true; fly.classList.remove('on'); fly.style.transform = 'none'; wordCv.hidden = true; flySub.hidden = true; flySub.style.transform = 'none'; flySub.getAnimations().forEach(a => a.cancel()); $('wmImg').style.visibility = ''; veil.style.transition = 'none'; veil.style.opacity = 0;
   spot = null; liveSpot = null; seen = null; picture = null;
   document.querySelectorAll('.karte.offen').forEach(k => k._setze(false)); phase = 'paint'; drawFrame(null);
-  kreisSpur.classList.remove('mitkommen'); kreisVerstecken(); ankunft.classList.remove('spaet'); hinweis.classList.remove('zeigen'); homeChrome.classList.remove('weiter-da'); hinweis._drehen(false); hinweis.style.removeProperty('--lc'); if (bildFenster.open) bildFenster.close(); document.querySelectorAll('.menue').forEach(menueZu);
+  kreisSpur.classList.remove('mitkommen'); kreisVerstecken(); ankunft.classList.remove('spaet'); hinweis.classList.remove('zeigen'); homeChrome.classList.remove('weiter-da'); runterKnopf.classList.remove('da'); hinweis._drehen(false); hinweis.style.removeProperty('--lc'); if (bildFenster.open) bildFenster.close(); document.querySelectorAll('.menue').forEach(menueZu);
   home.hidden = false; home.removeAttribute('aria-hidden'); frozen = false; homeChrome.classList.remove('aus');
   document.documentElement.classList.remove('lock');
   lastUserMove = lastAuto = performance.now(); lastFrame = performance.now();
@@ -2716,6 +2737,9 @@ function hModus(malen){ hNav.classList.toggle('malen', malen); }
   a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); zeigeProgramm(); });
 });
 ['pointerdown','pointerup','pointermove'].forEach(t => $('hWeiter').addEventListener(t, e => e.stopPropagation()));
+/* 16.12.: «Neu beginnen» oben links (Desktop) – leert die Fläche, der Satz kommt wieder */
+['pointerdown','pointerup','pointermove'].forEach(t => $('hNeu').addEventListener(t, e => e.stopPropagation()));
+$('hNeu').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); restart(); });
 /* 1.12.: Der Satz bleibt, bis man klickt oder tippt. Dieser erste Klick öffnet nur die Fläche – er malt nicht und hält nichts fest. */
 let gateKlick = false;
 /* 4.12.: Satz rückt näher, solange die Maus darüber ist (der Satz selbst nimmt keine Maus an, daher über die Fläche geprüft) */
@@ -2815,6 +2839,14 @@ requestAnimationFrame(render);
    Die Website ist eine einzige Seite: jeder Wechsel (Ankunft, Programm, Raum, Neu beginnen) bekommt einen Eintrag im Verlauf,
    damit der Zurück-Knopf zur vorigen Ansicht führt statt die Website zu verlassen. Adressen: #ankunft, #programm, #ueber, #schauraum … */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+/* 16.12.: Ankunft – Knopf nach unten. Geht beim ersten Scrollen weg und kommt in diesem Besuch nicht wieder. */
+const runterKnopf = $('runter');
+addEventListener('scroll', () => { if (scrollY > 24 && runterKnopf.classList.contains('da')) runterKnopf.classList.remove('da'); }, { passive:true });
+function runterZeigen(){ runterKnopf.classList.remove('da'); timers.push(setTimeout(() => { if (phase === 'ankunft' && scrollY < 24) runterKnopf.classList.add('da'); }, 1200)); }
+runterKnopf.addEventListener('click', () => {
+  const ziel = $('unten').getBoundingClientRect().top + scrollY - 48;
+  window.scrollTo({ top: ziel, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 function zeigeAnkunft(){
   if (!picture || !spot) return restart(true);               // ohne eigenes Bild gibt es keine Ankunft → Home
   document.querySelectorAll('.menue').forEach(menueZu);
@@ -2823,6 +2855,7 @@ function zeigeAnkunft(){
   document.documentElement.classList.remove('lock');
   ankunft.hidden = false; ankunft.classList.remove('pre','spaet'); phase = 'ankunft';
   window.scrollTo(0, 0); drawBand(); kreisLage(); raeumePlatz(); kreisZeigen(); ankunft.focus({ preventScroll:true });
+  runterZeigen();
 }
 addEventListener('popstate', e => {
   if (phase === 'mark' || phase === 'zoom') return;
